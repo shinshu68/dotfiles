@@ -523,6 +523,11 @@ ENOENT
 hrefs
 # プログラミングの用語 (自動更新の処理の名前)
 debouncer
+# Linux のファイル変更通知の仕組み・コマンド名 (docs/plan.md の自動更新)
+inotify
+inotifywait
+# Windows のコマンド名 (src/core/runCommand.ts のプロセスの終了)
+taskkill
 
 # ===== vscode-ai-subscription-usage =====
 # SVG からアイコンフォントを作る npm パッケージ名
