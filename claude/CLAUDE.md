@@ -37,7 +37,10 @@
   - 設計と実装は Claude Code、レビューは Codex と役割を分ける。Codex は指摘を出すだけで、指摘の判断・記録・ユーザーへの確認は Claude が行う
   - リリース PR では、Codex と code-review スキルの両方でレビューし、結果を1つにまとめる。両者は見つける問題の傾向が違い、重なりが少ないため
   - Codex が使えない (コマンドがない・エラーで終わる・使用量の上限など) ときは code-review スキルでレビューし、切り替えたことを伝える
-  - 変更がドキュメント (`*.md` と `docs/` 配下) だけのときはレビューしない
+  - 変更が次のどちらかのファイルだけ (両方の組み合わせを含む) のときはレビューしない
+    - ドキュメント (`*.md` と `docs/` 配下)
+    - 整形・リント・スペルチェックの対象や規則を決める設定ファイル (`biome.json`、`.prettierrc*`、`.eslintrc*`、`eslint.config.*`、`.editorconfig`、`cspell.json` など)。ビルドされるコードやテストの動きを変えず、影響は整形とリントのコマンドで確かめられるため
+  - `package.json`、`tsconfig.json`、バンドラーやビルドの設定 (`esbuild.mjs` など)、テストの設定、CI の設定が1つでも含まれていればレビューする。ビルドの結果やテストの動きが変わるため
   - effort は毎回明示する
 - 作業ブランチから develop への PR
   - effort は medium。対象は `git fetch` 後の `origin/develop...HEAD`
