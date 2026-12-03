@@ -530,6 +530,12 @@ inotifywait
 taskkill
 
 # ===== vscode-ai-subscription-usage =====
-# SVG からアイコンフォントを作る npm パッケージ名
+# SVG からアイコンフォントを作る npm パッケージ名・設定ファイル名・設定キー名
+codepoints
 fantasticon
+fantasticonrc
 svgtofont
+# VS Code 拡張機能のパッケージ作成の設定ファイル名
+vscodeignore
+# GitHub の組織名・リポジトリ名
+anthropics
