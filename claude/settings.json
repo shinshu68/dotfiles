@@ -9,9 +9,6 @@
     "skill-export": "off",
     "skill-sync": "off"
   },
-  "enabledPlugins": {
-    "cowork-plugin-management@synced": false
-  },
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -24,8 +21,11 @@
       }
     ]
   },
-  "language": "japanese",
+  "enabledPlugins": {
+    "cowork-plugin-management@synced": false
+  },
   "outputStyle": "yua",
+  "language": "japanese",
   "theme": "dark",
   "editorMode": "vim"
 }
