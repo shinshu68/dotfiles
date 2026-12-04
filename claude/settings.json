@@ -26,6 +26,7 @@
   },
   "outputStyle": "yua",
   "language": "japanese",
+  "autoCompactWindow": 1000000,
   "theme": "dark",
   "editorMode": "vim"
 }
