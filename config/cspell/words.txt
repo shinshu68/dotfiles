@@ -283,8 +283,9 @@ evals
 prefs
 reask
 xhigh
-# Python・Node のバージョン管理ツールが読むファイル名 (config/mise/config.toml)
+# Python・Node のバージョン管理ツールが読むファイル名・Python のプロジェクト設定ファイル名 (config/mise/config.toml・CLAUDE.md の PR 前のレビューの条件)
 nvmrc
+pyproject
 # その他 (例示用の名前とその由来の語、チートシート、このリポジトリの作者名)
 cheatsheet
 fluvio
