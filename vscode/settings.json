@@ -270,5 +270,8 @@
     "claudeCode.useCtrlEnterToSend": true,
 
     // Live Preview
-    "livePreview.portNumber": 3030
+    "livePreview.portNumber": 3030,
+
+    // AI Subscription Usage
+    "aiSubscriptionUsage.displayMode": "compact"
 }
