@@ -1,5 +1,7 @@
 # 個人設定
 
+次の agents/common.md は Claude Code と Codex で共通の指示で、Codex の AGENTS.md にも取り込まれる (codex/generate-agents-md.sh が agents/common.md と codex/codex.md をつなげて作る)。Claude Code だけに効かせる指示はこのファイルに、Codex だけに効かせる指示は codex/codex.md に書く
+
 @../agents/common.md
 
 ## 確認事項・選択肢の出し方

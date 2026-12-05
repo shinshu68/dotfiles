@@ -1,3 +1,5 @@
+ここより上は Claude Code と共通の指示 (dotfiles の agents/common.md) で、Claude Code の CLAUDE.md にも取り込まれている。ここから下は Codex 専用の指示 (dotfiles の codex/codex.md)
+
 ## Codex の役割
 
 - このユーザーの開発では、設計と実装は Claude Code が行い、Codex はコードレビューを担当する
