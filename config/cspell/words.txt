@@ -540,3 +540,8 @@ svgtofont
 vscodeignore
 # GitHub の組織名・リポジトリ名
 anthropics
+gilbarbara
+# 圧縮形式の名前 (Codex のセッションログの圧縮)
+zstd
+# SVG の属性値
+evenodd
