@@ -363,6 +363,10 @@ nendstream
 startxref
 # アプリロックの識別子に使う語 (lib/features/lock/)
 relock
+# Visual Studio のコマンド名 (CLAUDE.md のモックサーバーの説明)
+vswhere
+# Android のリソースのフォルダの修飾子 (docs/architecture.md のアプリのアイコン)
+anydpi
 
 # ===== wakeup-alarm =====
 # 連携する外部サービス名・パッケージ名 (Alexa 連携: docs/alexa-integration.md・alexa-skill/・cloud_firestore)
