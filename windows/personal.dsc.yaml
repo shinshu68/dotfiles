@@ -57,4 +57,11 @@ properties:
       settings:
         id: GoLang.Go
         source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: draw.io をインストールする
+      settings:
+        id: JGraph.Draw
+        source: winget
   configurationVersion: 0.2.0
