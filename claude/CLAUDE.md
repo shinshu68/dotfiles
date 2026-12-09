@@ -1,7 +1,5 @@
 # 個人設定
 
-次の agents/common.md は Claude Code と Codex で共通の指示で、Codex の AGENTS.md にも取り込まれる (codex/generate-agents-md.sh が agents/common.md と codex/codex.md をつなげて作る)。Claude Code だけに効かせる指示はこのファイルに、Codex だけに効かせる指示は codex/codex.md に書く
-
 @../agents/common.md
 
 ## 確認事項・選択肢の出し方
@@ -44,8 +42,6 @@
 - プラグイン・mod は、チャットで保存すると claude.ai の My Uploads に入り、WSL と Windows の Claude Code に `<名前>@synced` として同期される。これを正とし、dotfiles にはソースを置かず、マーケットプレイスも作らない
   - 修正を頼む資料には、ソースの全文を載せず、claude.ai に保存されている今の版を元に直すよう書く
   - 動作の確認は、チャットで保存し直したあと、Claude Code の新しいセッションか `/reload-plugins` で同期された版に対して行う
-- スキルのファイル (SKILL.md など) が300行程度を超えそうになったら、references/ などへのファイル分割を検討する。公式の推奨は500行以下だが、メンテしやすさを優先して300行を目安にする
-- スキルの description に別のスキルを書くときは、`/` を付けず名前だけで書く。`/スキル名` が入っていると、そのスキルがプロンプトの予測候補に混入することがあるため。スキル自身の `/スキル名` は書いてよい
 
 ## スキルの実行
 - スキルが参照するスクリプトが見つからない場合、ルートディレクトリからfindで探し回らない。スキルのベースディレクトリ (呼び出し時に示される「Base directory for this skill: ...」) を起点に確認し、それでも見つからなければ見つからなかった旨をユーザーに伝えて止まる
