@@ -32,8 +32,9 @@
 ## コードレビュー
 - develop と main (master) へ PR を出す前にコードレビューをする。手段 (Codex・code-review スキル)・effort・対象の範囲・再レビュー・記録の残し方は pr スキルに従う
 
-## スキルの作成
-- スキル・プラグイン・mod などの開発を頼まれたときは、Claude Code では直接開発しない。Claude のチャットで開発するための手順と構想をマークダウンファイルにまとめるところまでで止める
+## スキル・プラグイン・mod の作成
+- スキルは Claude Code で作ってよい。置き場所は dotfiles の `claude/skills/<名前>/`
+- プラグイン・mod の開発を頼まれたときは、Claude Code では直接開発しない。Claude のチャットで開発するための手順と構想をマークダウンファイルにまとめるところまでで止める
   - 置き場所は Windows の `%USERPROFILE%\chat-dev\<名前>.md`。開発に使うのは Windows のデスクトップ版 Claude で、アプリからは WSL 側 (`\\wsl.localhost\...`) を読めないため。コミットしない前提なので、リポジトリの外に置く
   - WSL から書くときは、`wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')"` で調べたパス (例: `/mnt/c/Users/<ユーザー名>`) の下の `chat-dev/` に置く
   - 作成したファイルのパスをユーザーに伝えるときは、アプリでそのまま貼り付けられるよう、Windows の形式のフルパス (例: `C:\Users\<ユーザー名>\chat-dev\<名前>.md`) を1つずつ個別のコードブロックで示す
