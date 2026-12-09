@@ -40,6 +40,7 @@ claude:
     claude/output-styles:    .claude/output-styles
     claude/settings.json:    .claude/settings.json
     claude/skills:           .claude/skills
+    claude/hooks:            .claude/hooks
     # codex/generate-agents-md.sh の生成物
     codex/AGENTS.generated.md: .codex/AGENTS.md
 

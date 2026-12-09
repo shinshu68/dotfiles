@@ -9,6 +9,24 @@
     "skill-export": "off",
     "skill-sync": "off"
   },
+  "permissions": {
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh pr close *)",
+      "Bash(gh pr review *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue comment *)",
+      "Bash(gh issue close *)",
+      "Bash(gh issue edit *)",
+      "Bash(gh release create *)",
+      "Bash(npm publish *)",
+      "Bash(sudo *)",
+      "Bash(npm install -g *)",
+      "Bash(npm i -g *)"
+    ]
+  },
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -16,6 +34,28 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.claude/skills/kickoff/scripts/session-title.sh\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/git-commit-guard.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/fullwidth-paren-check.sh\""
           }
         ]
       }

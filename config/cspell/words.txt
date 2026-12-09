@@ -211,9 +211,10 @@ ACMR
 filemode
 oneline
 toplevel
-# シェルスクリプト・awk・Python のスクリプトで使う構文・関数名・引数名・変数名・ディレクトリ名・コマンドのオプション
+# シェルスクリプト・awk・Python のスクリプトで使う構文・関数名・引数名・変数名・ディレクトリ名・コマンドのオプション・スクリプトのファイル名の一部
 cand
 elif
+fullwidth
 gsub
 lineterm
 lname
