@@ -4,11 +4,6 @@
     "commit": "",
     "pr": ""
   },
-  "skillOverrides": {
-    "project-init": "off",
-    "skill-export": "off",
-    "skill-sync": "off"
-  },
   "permissions": {
     "ask": [
       "Bash(git push *)",
@@ -26,6 +21,11 @@
       "Bash(npm install -g *)",
       "Bash(npm i -g *)"
     ]
+  },
+  "skillOverrides": {
+    "project-init": "off",
+    "skill-export": "off",
+    "skill-sync": "off"
   },
   "hooks": {
     "UserPromptSubmit": [
