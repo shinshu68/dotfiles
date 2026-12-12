@@ -82,27 +82,19 @@ Codex は指摘を出すだけで、各指摘の判断・記録・ユーザー�
 | リリースPRの最初のレビュー | 指示文(後述の「リリースPRの指示文」) |
 | 再レビュー(作業ブランチのPR・リリースPRとも) | 指示文(後述の「再レビューの指示文」) |
 
-プロジェクトのディレクトリから次のように実行する。stdout にはレビュー結果(Codex の最後のメッセージ)だけが出て、実行ログは stderr に出るので、それぞれ一時ファイルに受け、終わったら `$out` を読む。指示文は記号や改行を含むので、`-` を渡して標準入力から読ませる:
+`codex review` は、sandbox などの設定を渡す `scripts/codex_review.sh` を通して動かす。プロジェクトのディレクトリから次のように実行する。stdout にはレビュー結果(Codex の最後のメッセージ)だけが出て、実行ログは stderr に出るので、それぞれ一時ファイルに受け、終わったら `$out` を読む。指示文は記号や改行を含むので、`-` を渡して標準入力から読ませる:
 
 ```bash
 # 作業ブランチのPRの最初のレビュー
 log=$(mktemp); out=$(mktemp)
-codex review --base origin/develop \
-  -c model_reasoning_effort=<effort> \
-  -c sandbox_mode=read-only \
-  -c approval_policy=never \
-  2>"$log" >"$out"
+bash <ベースディレクトリ>/scripts/codex_review.sh <effort> --base origin/develop 2>"$log" >"$out"
 echo "exit=$?"
 ```
 
 ```bash
 # 指示文を渡すレビュー
 log=$(mktemp); out=$(mktemp)
-codex review \
-  -c model_reasoning_effort=<effort> \
-  -c sandbox_mode=read-only \
-  -c approval_policy=never \
-  - 2>"$log" >"$out" <<'EOF'
+bash <ベースディレクトリ>/scripts/codex_review.sh <effort> - 2>"$log" >"$out" <<'EOF'
 <指示文>
 EOF
 echo "exit=$?"
