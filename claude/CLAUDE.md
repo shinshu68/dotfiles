@@ -32,6 +32,9 @@
 - スキルは Claude Code で作ってよい。置き場所は dotfiles の `claude/skills/<名前>/`
 - プラグイン・mod の開発を頼まれたときは、Claude Code では直接開発せず、chat-dev スキルに従う
 
+## 知見 vault への追加
+- 追加案を出すところから、コミット・push まで vault-add スキルに従う
+
 ## スキルの実行
 - スキルのスクリプトが見つからなければ、ルートから find で探さず、スキルのベースディレクトリ (「Base directory for this skill: ...」) を起点に確かめ、なければ伝えて止まる
 - スキルのスクリプト (`scripts/*.sh`) は cd せず、プロジェクトのディレクトリから `bash <ベースディレクトリ>/scripts/xxx.sh` と絶対パスで実行する (cd するとスキル側のリポジトリが対象になるため)

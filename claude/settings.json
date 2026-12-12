@@ -5,6 +5,9 @@
     "pr": ""
   },
   "permissions": {
+    "allow": [
+      "Bash(bash ~/.claude/skills/vault-add/scripts/vault.sh *)"
+    ],
     "ask": [
       "Bash(git push *)",
       "Bash(gh pr merge *)",
