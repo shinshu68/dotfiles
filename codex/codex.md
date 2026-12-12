@@ -10,7 +10,7 @@
 
 ## Windows でのファイルの読み方
 
-Windows では、シェルのコマンドは Windows PowerShell 5.1 (sandbox では ConstrainedLanguage モード) で動く。`Get-Content` で UTF-8 のファイルを読むと、`-Encoding utf8` を付けても日本語が化け、`[Console]::OutputEncoding` も変えられない。ファイルの内容は次の方法で読む。
+Windows では、シェルのコマンドは PowerShell 7 で動く (Microsoft Store 形式の PowerShell 7 しかない PC では、sandbox で使えないため Windows PowerShell 5.1 で動く)。どちらも sandbox では ConstrainedLanguage モードになり、出力の文字コードは Shift_JIS のままで、`[Console]::OutputEncoding` も変えられない。そのため `Get-Content` で UTF-8 のファイルを読むと、`-Encoding utf8` を付けても日本語が化ける。ファイルの内容は次の方法で読む。
 
 - コミット済みのファイル: `git show <リビジョン>:<パス>` (例: `git show HEAD:lib/main.dart`)
 - 文字列の検索: `git grep -n <パターン>`
