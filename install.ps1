@@ -49,6 +49,23 @@ function Get-IsPersonal {
     return $personal
 }
 
+# Not winget: it only has the Store (MSIX) package, which the Codex sandbox cannot run
+# (Codex then falls back to Windows PowerShell 5.1).
+# 7.6 and not 7.7: 7.7 has no MSI. Once installed, Microsoft Update keeps it up to date.
+function Install-PowerShell7 {
+    $version = '7.6.11'
+
+    if (Test-Path -LiteralPath (Join-Path $env:ProgramFiles 'PowerShell\7\pwsh.exe')) { return }
+
+    Write-Output "==> install PowerShell $version"
+    $msi = Join-Path $env:TEMP "PowerShell-$version-win-x64.msi"
+    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/PowerShell/PowerShell/releases/download/v$version/PowerShell-$version-win-x64.msi" -OutFile $msi
+    $process = Start-Process msiexec.exe -Verb RunAs -Wait -PassThru -ArgumentList "/i `"$msi`" /passive /norestart ADD_PATH=1 USE_MU=1 ENABLE_MU=1"
+    # 3010: installed, but a restart is needed
+    if ($process.ExitCode -notin 0, 3010) { throw "PowerShell install failed: msiexec exit code $($process.ExitCode)" }
+    Remove-Item -Force -LiteralPath $msi
+}
+
 # Cica is not in winget, so install it for the current user from GitHub Releases.
 # (Written here instead of a separate .ps1, because a downloaded script can be blocked by the execution policy)
 # The paths are parameters so that it can be tried against a temporary place
@@ -205,6 +222,7 @@ if ($isPersonal) {
     Invoke-WinGetConfigure 'windows/personal.dsc.yaml'
 }
 
+Install-PowerShell7
 Install-Cica
 
 if ($isPersonal) {

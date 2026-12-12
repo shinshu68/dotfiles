@@ -18,11 +18,12 @@ install.ps1 は次の順に実行します。
 1. 私用の PC かどうかを聞く (初回だけ。答えは `%USERPROFILE%\.dotfiles-windows.json` に保存します)
 2. `windows/base.dsc.yaml` を winget configure で適用する (開発者モードの有効化と、会社・私用の両方で使うアプリのインストール。UAC の確認が1回出ます)
 3. 私用の PC なら `windows/personal.dsc.yaml` も適用する
-4. [Cica](https://github.com/miiton/Cica) フォントをユーザー用フォントとしてインストールする
-5. 私用の PC なら [ImeCenterView](https://github.com/shinshu68/ImeCenterView) をビルドして、スタートアップに登録し、起動する
-6. 私用の PC なら Claude Code を公式のインストーラーで入れ、`%USERPROFILE%\.local\bin` をユーザーの PATH に足す (Orca などのアプリから呼ぶため。入れたあとは Claude Code が自分で更新します)
-7. Ubuntu が入っていなければ、WSL と Ubuntu-24.04 をインストールする
-8. 次にやることを表示する
+4. PowerShell 7 の MSI 版を GitHub の Releases からインストールする (UAC の確認が出ます。入れたあとは Microsoft Update で更新されます)
+5. [Cica](https://github.com/miiton/Cica) フォントをユーザー用フォントとしてインストールする
+6. 私用の PC なら [ImeCenterView](https://github.com/shinshu68/ImeCenterView) をビルドして、スタートアップに登録し、起動する
+7. 私用の PC なら Claude Code を公式のインストーラーで入れ、`%USERPROFILE%\.local\bin` をユーザーの PATH に足す (Orca などのアプリから呼ぶため。入れたあとは Claude Code が自分で更新します)
+8. Ubuntu が入っていなければ、WSL と Ubuntu-24.04 をインストールする
+9. 次にやることを表示する
 
 WSL を新しく入れたときは、必要なら Windows を再起動し、スタートメニューから Ubuntu 24.04 を起動して Linux のユーザーを作ってから、WSL 側の手順に進みます。
 
@@ -55,6 +56,9 @@ install スクリプトは次の順に実行します。
 ```powershell
 Remove-Item $env:USERPROFILE\.dotfiles-windows.json
 ```
+
+### PowerShell 7
+winget で入るのは Microsoft Store 形式 (MSIX) だけで、Codex の sandbox では使えず、Codex が Windows PowerShell 5.1 で動いてしまいます。そのため、install.ps1 が MSI 版を入れます。MSI 版があるのは 7.6 系までです。
 
 ### ImeCenterView
 winget にない自作アプリなので、install.ps1 がソースからビルドします。
