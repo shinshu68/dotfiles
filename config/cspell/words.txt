@@ -499,6 +499,11 @@ fernrove
 # フォント名の一部 (docs/plan.md・docs/roadmap.md)
 Maru
 Noto
+# 小説の投稿サイト・有料サイトの名前 (docs/plan.md・docs/roadmap.md)
+FANBOX
+Fantia
+Pixiv
+Skeb
 # その他 (改造版アプリの名前 ReVanced の一部、例示用のドメイン名)
 notexample
 Vanced
