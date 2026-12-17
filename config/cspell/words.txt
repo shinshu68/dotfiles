@@ -558,3 +558,9 @@ gilbarbara
 zstd
 # SVG の属性値
 evenodd
+
+# ===== novel-trait-server =====
+# Python のライブラリ名
+uvicorn
+# LLM のモデル名
+Qwen
