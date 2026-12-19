@@ -10,13 +10,21 @@ if not contains $dotfiles_fish_dir/completions $fish_complete_path
     set -p fish_complete_path $dotfiles_fish_dir/completions
 end
 
-eval (dircolors -c $HOME/dotfiles/config/dircolors)
+# Homebrew で入れたコマンドを、この後の command -q で見つけられるよう先に PATH に足す
+if test -x /opt/homebrew/bin/brew
+    /opt/homebrew/bin/brew shellenv fish | source
+end
+
+# dircolors は GNU coreutils のコマンドで、macOS の BSD 版 ls は LS_COLORS を読まない
+if command -q dircolors
+    eval (dircolors -c $HOME/dotfiles/config/dircolors)
+end
 
 set -g theme_nerd_fonts yes
 set -g theme_powerline_fonts yes
 set -g theme_display_git_master_branch yes
 
-if test -x /usr/bin/direnv
+if command -q direnv
     direnv hook fish | source
 end
 
@@ -38,9 +46,9 @@ if test -e /mnt/c/Program\ Files/VcXsrv/vcxsrv.exe
     set -x DISPLAY :1.0
 end
 
-if test -x /usr/bin/nvim
+if command -q nvim
     set -x EDITOR nvim
-else if test -x /usr/bin/vim
+else if command -q vim
     set -x EDITOR vim
 end
 
@@ -99,7 +107,8 @@ for key in $HOME/.ssh/id_ed25519 $HOME/.ssh/id_rsa
     end
 end
 
-if not set -q SSH_AGENT_PID && test (count $ssh_keys) -gt 0
+# macOS は OS が起動した ssh-agent を使い、パスフレーズはキーチェーンに覚えさせる (README の macOS の手順)
+if test (uname) != Darwin && not set -q SSH_AGENT_PID && test (count $ssh_keys) -gt 0
     set -l ssh_grep (ps aux | grep "^$USER" | grep "ssh-agent -c")
     if test $status -eq 0
         set -l ssh_pid (echo $ssh_grep | awk '{print $2}')

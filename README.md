@@ -136,6 +136,14 @@ Windows では PowerShell で実行します (Windows に標準で入ってい�
 ssh-keygen -t ed25519
 ```
 
+macOS では、fish は ssh-agent を起動せず、OS が起動した ssh-agent を使います。鍵を作ったあと、`~/.ssh/config` に次を書くと、初めて鍵を使うときに聞かれたパスフレーズがキーチェーンに保存され、以後は聞かれません。
+
+```text
+Host *
+  UseKeychain yes
+  AddKeysToAgent yes
+```
+
 ### Git のユーザーを設定する
 共通の設定 (`~/.config/git/config`) には名前とメールアドレスを入れていないので、環境ごとに `~/.gitconfig` へ設定します。`~/.gitconfig` は管理外のローカルファイルで、ansible が空のファイルを作ります。`--global` で書き込む設定は、`~/.gitconfig` があればそちらに入り、このリポジトリのファイルは書き換わりません。
 
