@@ -22,10 +22,8 @@ apt:
     - mise
     - neovim
     - python3-apt
-    - tmux
     - tree
     - unzip
-    - xsel
 
 # Python・Node などのバージョンは config/mise/config.toml に書く
 mise:
@@ -107,7 +105,6 @@ link:
   # ~/.config/git には ignore などのローカルファイルもあるので、ディレクトリごとではなくファイル単位でリンクする
   config/git/config:    .config/git/config
   config/git/template:  .config/git/template
-  config/tmux:          .config/tmux
 
 # リンクせずに環境ごとに中身を書くファイル。なければ空で作る
 local_files:

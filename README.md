@@ -100,7 +100,7 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 | claude | Claude Code のインストール、`~/.claude` への設定ファイルのリンク、Codex 用の `~/.codex/AGENTS.md` の生成とリンク (WSL のときは Windows 側にもリンク) |
 | vscode | Windows 側の VS Code への settings.json・スペルチェック辞書のリンク、拡張機能のインストール (WSL のときだけ) |
 | windows_terminal | Windows Terminal の設定ファイルへの、足りないアクションとキーの割り当ての追加 (WSL のときだけ。ファイル全体は管理しない) |
-| link | cspell / nvim / git / tmux の設定ファイルのリンク |
+| link | cspell / nvim / git の設定ファイルのリンク |
 
 入れるパッケージやバージョン、リンクする設定ファイルは `ansible/group_vars/all.yml` で管理しています。mise で入れるツールのバージョンだけは `config/mise/config.toml` に書きます。
 

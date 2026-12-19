@@ -55,21 +55,6 @@ end
 
 if set -q INSIDE_DOCKER
     set -g theme_display_docker_machine yes
-
-    if test $SHLVL -eq 1 -a -x /usr/bin/tmux
-        tmux ls 2>/dev/null >/dev/null
-        if test $status -eq 0
-            set -l tmux_ls (tmux ls)
-            set -l tmux_status (string split ' ' $tmux_ls)[-1]
-            if test $tmux_status = '(attached)'
-                tmux
-            else
-                tmux a
-            end
-        else
-            tmux
-        end
-    end
 end
 
 source $dotfiles_fish_dir/user_aliases.fish
