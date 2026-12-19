@@ -1,5 +1,5 @@
 # macOS で Homebrew から入れるパッケージ。ansible の homebrew ロールが brew bundle で入れる
-# Linux の apt のうち、bubblewrap・python3-apt・xsel は macOS では使わないので入れない (curl・unzip は標準で入っている)
+# Linux の apt のうち、bubblewrap・python3-apt は macOS では使わないので入れない (curl・unzip は標準で入っている)
 
 brew "direnv"
 brew "fish"
@@ -8,5 +8,4 @@ brew "git"
 brew "jq"
 brew "mise"
 brew "neovim"
-brew "tmux"
 brew "tree"
