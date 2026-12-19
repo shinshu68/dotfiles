@@ -8,6 +8,9 @@
     user_name:     '{{ lookup("env", "USER") }}'
 
   roles:
+    - role: homebrew
+      tags: ['homebrew']
+      when: ansible_os_family == 'Darwin'
     - role: apt
       tags: ['apt']
       when: ansible_os_family == 'Debian'

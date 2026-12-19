@@ -25,6 +25,10 @@ apt:
     - tree
     - unzip
 
+# macOS で入れるパッケージは Brewfile に書く (dotfiles からの相対パス)
+homebrew:
+  brewfile: mac/Brewfile
+
 # Python・Node などのバージョンは config/mise/config.toml に書く
 mise:
   link:

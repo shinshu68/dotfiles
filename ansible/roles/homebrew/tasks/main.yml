@@ -1,0 +1,17 @@
+# Homebrew 本体は install スクリプトで入れる
+- name: check homebrew
+  stat:
+    path: '{{ homebrew_prefix }}/bin/brew'
+  register: brew_stat
+
+- name: fail if homebrew is missing
+  fail:
+    msg: 'Homebrew が見つかりません ({{ homebrew_prefix }}/bin/brew)。先に install スクリプトを実行してください'
+  when: not brew_stat.stat.exists
+
+# 入っているものは "Using"、新しく入れたものや更新したものは "Installing"・"Upgrading" と出る
+- name: brew bundle
+  command: |
+    {{ homebrew_prefix }}/bin/brew bundle install --file={{ (dotfiles_path ~ '/' ~ homebrew.brewfile) | quote }}
+  register: brew_bundle
+  changed_when: brew_bundle.stdout is search('^(Installing|Upgrading) ', multiline=True)
