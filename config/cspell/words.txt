@@ -488,10 +488,17 @@ pscustomobject
 Segoe
 
 # ===== fern-rove =====
-# Android・Flutter の開発で使うライブラリ名・ツール名
+# Android・Flutter の開発で使うライブラリ名・ツール名・コマンド名・API 名・パッケージ名 (プラグイン ID に含まれる作者名を含む)
+BROWSABLE
+foojay
+Geolocation
+getprop
 inappwebview
 Jetpack
+jlleitschuh
 ktlint
+sdcard
+viewinterop
 # 受け入れ条件の ID の接頭辞 (docs/plan.md・docs/roadmap.md)
 XHIST
 # このアプリの名前 (アプリケーション ID・namespace の一部)
@@ -504,6 +511,17 @@ FANBOX
 Fantia
 Pixiv
 Skeb
+# Android・Gradle の設定ファイルで使う値・略語 (バックアップのルール・keep ルール・gradle.properties)
+Dfile
+fqcn
+sharedpref
+# テストの期待値に含まれる URL エンコードした文字列のかけら (AddressBarInputTest.kt・ExternalLinkTest.kt)
+Aalert
+Fexample
+Fscan
+Fsdcard
+# アイコン集 Material Symbols の配布元のフォルダ名 (CLAUDE.md)
+materialsymbolsoutlined
 # その他 (改造版アプリの名前 ReVanced の一部、例示用のドメイン名)
 notexample
 Vanced
