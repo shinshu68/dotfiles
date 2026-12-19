@@ -36,7 +36,7 @@ env_files=$(git diff --cached --name-only |
     grep -E '(^|/)\.env(\.[^/]+)?$' |
     grep -Ev '\.env\.(example|sample|template)$')
 if [ -n "$env_files" ]; then
-    deny "秘匿情報の入る .env がステージされている: $(paste -sd ' ' <<<"$env_files")。git restore --staged で外し、.gitignore に入れる。値を空にした .env.example をコミットする"
+    deny "秘匿情報の入る .env がステージされている: $(paste -sd ' ' - <<<"$env_files")。git restore --staged で外し、.gitignore に入れる。値を空にした .env.example をコミットする"
 fi
 
 exit 0

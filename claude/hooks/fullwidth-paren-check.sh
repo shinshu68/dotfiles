@@ -14,7 +14,7 @@ removed=$(jq -r '[.tool_input.old_string?, (.tool_input.edits[]?.old_string)] | 
 
 if [ "$added" -gt "$removed" ]; then
     file=$(jq -r '.tool_input.file_path // ""' <<<"$input")
-    jq -n --arg reason "全角の括弧 （） を書いた: $file。半角の () に直す (前後が日本語なら必要に応じて半角スペースを入れる)。引用した既存の文章や、日本語の文章を扱うテストデータのように、意図して全角を使う場合はそのままでよい" \
+    jq -n --arg reason "全角の括弧 （） を書いた: ${file}。半角の () に直す (前後が日本語なら必要に応じて半角スペースを入れる)。引用した既存の文章や、日本語の文章を扱うテストデータのように、意図して全角を使う場合はそのままでよい" \
         '{decision: "block", reason: $reason}'
 fi
 

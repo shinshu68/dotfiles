@@ -20,7 +20,7 @@ repo_root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$cwd")
 
 for memo in "$(dirname "$transcript_path")/memory/handoff.md" "$HOME/.claude/handoff/$(basename "$repo_root").md"; do
   [[ -f $memo ]] || continue
-  title=$(sed -n '/^# 引き継ぎ: */{s///p;q}' "$memo")
+  title=$(sed -n '/^# 引き継ぎ: */{s///p;q;}' "$memo")
   [[ -n $title ]] || exit 0
   jq -n --arg title "$title" '{hookSpecificOutput: {hookEventName: "UserPromptSubmit", sessionTitle: $title}}'
   exit 0

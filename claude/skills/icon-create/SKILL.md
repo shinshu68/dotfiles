@@ -108,6 +108,12 @@ python3 <このスキルのディレクトリ>/scripts/preview.py assets/icon/dr
 explorer.exe "$(wslpath -w assets/icon/drafts/preview.html)"
 ```
 
+macOS では `open` で開く。
+
+```bash
+open assets/icon/drafts/preview.html
+```
+
 開けない環境では、ファイルのパスを伝えて開いてもらう。
 
 ### 自分でも確認する
