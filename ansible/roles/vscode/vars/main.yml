@@ -3,7 +3,7 @@ wsl_distro_name: '{{ lookup("env", "WSL_DISTRO_NAME") }}'
 
 # WSL では Windows 側の VS Code を、macOS ではその Mac の VS Code を設定する
 vscode_on_windows: '{{ wsl_distro_name != "" }}'
-vscode_on_macos:   '{{ ansible_os_family == "Darwin" }}'
+vscode_on_macos:   '{{ ansible_facts.os_family == "Darwin" }}'
 
 # Windows 側の code は、WSL 側のカレントディレクトリだと警告を出すので /mnt/c で実行する
 code_command: '{{ "cmd.exe /c code" if vscode_on_windows else "code" }}'

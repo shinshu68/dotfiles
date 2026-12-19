@@ -7,22 +7,22 @@
     dotfiles_path: '{{ home_path }}/dotfiles'
     user_name:     '{{ lookup("env", "USER") }}'
     # macOS ではユーザーと同じ名前のグループがなく、ユーザーは staff に入っている
-    user_group:    '{{ "staff" if ansible_os_family == "Darwin" else user_name }}'
+    user_group:    '{{ "staff" if ansible_facts.os_family == "Darwin" else user_name }}'
     # Apple Silicon の Homebrew のインストール先
     homebrew_prefix: /opt/homebrew
 
   # Homebrew を入れた直後は PATH が通っていないので、brew で入れた fish・mise などを後のロールから呼べるようにする
-  # environment は facts の収集にもかかり、その時点では ansible_os_family がまだないので default を付ける
+  # environment は facts の収集にもかかり、その時点では ansible_facts.os_family がまだないので default を付ける
   environment:
-    PATH: '{{ (homebrew_prefix ~ "/bin:" if (ansible_os_family | default("")) == "Darwin" else "") ~ lookup("env", "PATH") }}'
+    PATH: '{{ (homebrew_prefix ~ "/bin:" if (ansible_facts.os_family | default("")) == "Darwin" else "") ~ lookup("env", "PATH") }}'
 
   roles:
     - role: homebrew
       tags: ['homebrew']
-      when: ansible_os_family == 'Darwin'
+      when: ansible_facts.os_family == 'Darwin'
     - role: apt
       tags: ['apt']
-      when: ansible_os_family == 'Debian'
+      when: ansible_facts.os_family == 'Debian'
     - role: fish
       tags: ['fish']
     - role: bash
