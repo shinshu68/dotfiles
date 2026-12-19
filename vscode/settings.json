@@ -78,10 +78,17 @@
     // ターミナル
     // ==================================================
     "terminal.integrated.defaultProfile.linux": "fish",
+    "terminal.integrated.defaultProfile.osx": "fish",
     "terminal.integrated.defaultProfile.windows": "PowerShell",
     "terminal.integrated.enableMultiLinePasteWarning": "never",
     "terminal.integrated.environmentChangesIndicator": "off",
     "terminal.integrated.initialHint": false,
+    // Homebrew の fish は /etc/shells に載せないと自動では見つからないので、場所を書いておく
+    "terminal.integrated.profiles.osx": {
+        "fish": {
+            "path": "/opt/homebrew/bin/fish"
+        }
+    },
     "terminal.integrated.profiles.windows": {
         "PowerShell": {
             "source": "PowerShell",

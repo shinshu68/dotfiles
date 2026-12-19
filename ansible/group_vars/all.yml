@@ -75,7 +75,6 @@ vscode:
     - ms-ceintl.vscode-language-pack-ja
     - ms-python.isort
     - ms-python.python
-    - ms-vscode-remote.remote-wsl
     - ms-vscode.cpp-devtools
     - ms-vscode.cpptools-extension-pack
     - oderwat.indent-rainbow
@@ -86,6 +85,10 @@ vscode:
     - vscodevim.vim
     - vue.volar
     - yzhang.markdown-all-in-one
+
+  # Windows 側の VS Code にだけ入れる拡張機能 (macOS では使わない)
+  windows_extensions:
+    - ms-vscode-remote.remote-wsl
 
   # 自作の拡張機能を置くディレクトリ (dotfiles からの相対パス)。直下の package.json があるフォルダを .vsix にして入れる
   local_extensions_dir: vscode/extensions

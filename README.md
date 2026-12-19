@@ -98,7 +98,7 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 | mise | mise の設定ファイルのリンク、Python・Node.js・Go・uv・npm パッケージのインストール (一覧は `config/mise/config.toml`) |
 | pip | pip パッケージのインストール (mise の Python に入れる) |
 | claude | Claude Code のインストール、`~/.claude` への設定ファイルのリンク、Codex 用の `~/.codex/AGENTS.md` の生成とリンク (WSL のときは Windows 側にもリンク) |
-| vscode | Windows 側の VS Code への settings.json・スペルチェック辞書のリンク、拡張機能のインストール (WSL のときだけ) |
+| vscode | VS Code への settings.json のリンクと拡張機能のインストール。WSL では Windows 側の VS Code に、スペルチェック辞書と一緒にリンクする。macOS ではその Mac の VS Code に入れる (VS Code が入っていなければ、拡張機能のインストールは飛ばす) |
 | windows_terminal | Windows Terminal の設定ファイルへの、足りないアクションとキーの割り当ての追加 (WSL のときだけ。ファイル全体は管理しない) |
 | link | cspell / nvim / git の設定ファイルのリンク |
 
