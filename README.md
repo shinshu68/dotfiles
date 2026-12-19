@@ -1,10 +1,10 @@
 # dotfiles
 shinshu68's dotfiles
 
-WSL2 の Ubuntu 24.04 と、その Windows 側の環境向けです。Windows 側は winget configure、WSL 側は ansible でセットアップします。
+WSL2 の Ubuntu 24.04 とその Windows 側の環境、Apple Silicon の macOS 向けです。Windows 側は winget configure、WSL 側と macOS は ansible でセットアップします。
 
 ## Install
-Windows 側 → WSL 側の順に実行します。どちらも何度実行しても、終わっている手順は飛ばします。
+Windows の PC では Windows 側 → WSL 側の順に、Mac では macOS の手順だけを実行します。どれも何度実行しても、終わっている手順は飛ばします。
 
 ### 1. Windows 側
 PowerShell で実行します。
@@ -42,6 +42,22 @@ install スクリプトは次の順に実行します。
 2. ansible をインストールする
 3. このリポジトリを `~/dotfiles` に clone する
 4. ansible の playbook を実行する (途中で sudo のパスワードを聞かれます)
+
+### macOS
+ターミナルで実行します。WSL 側と同じ install スクリプトが、OS を見分けて動きます。
+
+```shell
+bash -c "$(curl -fsSL https://shinshu68.github.io/dotfiles/install)"
+```
+
+install スクリプトは次の順に実行します。
+
+1. [Homebrew](https://brew.sh/) をインストールする (Mac のパスワードを聞かれます。Xcode Command Line Tools がなければ一緒に入ります)
+2. ansible をインストールする
+3. このリポジトリを `~/dotfiles` に clone する
+4. ansible の playbook を実行する
+
+Homebrew で入れるパッケージは `mac/Brewfile` に書きます。
 
 ## Windows 側に入れるアプリ
 | ファイル | 入れる PC |
@@ -92,7 +108,8 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 ## ansible のロール
 | ロール | 内容 |
 |---|---|
-| apt | 基本的なパッケージのインストール |
+| homebrew | `mac/Brewfile` に書いたパッケージのインストール (macOS のときだけ) |
+| apt | 基本的なパッケージのインストール (Ubuntu のときだけ) |
 | fish | fish と fisher のインストール、fish の設定ファイルのリンク、fisher プラグインのインストール (プラグインの一覧は `config/fish/fish_plugins`) |
 | bash | bash の設定ファイルのリンク、`~/.bashrc` への読み込み処理の追記 (プロンプトは `config/bash/prompt.bash`) |
 | mise | mise の設定ファイルのリンク、Python・Node.js・Go・uv・npm パッケージのインストール (一覧は `config/mise/config.toml`) |
@@ -121,6 +138,16 @@ ansible-tag fish
 ### ログインシェルを fish にする
 ```shell
 chsh -s /usr/bin/fish
+```
+
+macOS では、Homebrew の fish を `/etc/shells` に足してから変えます。
+
+```shell
+echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+```
+
+```shell
+chsh -s /opt/homebrew/bin/fish
 ```
 
 ### SSH の設定

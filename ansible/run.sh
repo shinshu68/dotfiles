@@ -15,6 +15,12 @@ run_playbook() {
     playbook.yml
 }
 
+# macOS で動くロールは sudo を使わないので、パスワードを聞かない
+if [ "$(uname)" = Darwin ]; then
+  run_playbook "$@"
+  exit
+fi
+
 # パスワードなしで sudo できる環境 (Docker の確認用コンテナなど) では聞かない
 # -k を付けて、このターミナルに残っている sudo の認証は使わずに確かめる
 if sudo -k -n true 2>/dev/null; then
