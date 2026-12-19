@@ -36,7 +36,7 @@
     dest:  '{{ home_path }}/{{ item }}'
     state: directory
     owner: '{{ user_name }}'
-    group: '{{ user_name }}'
+    group: '{{ user_group }}'
   loop_control:
     label: '~/{{ item }}'
   with_items: '{{ claude.windows_share }}'

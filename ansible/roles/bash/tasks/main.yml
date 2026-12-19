@@ -12,5 +12,5 @@
     line:   '[ -f ~/{{ item }} ] && . ~/{{ item }}'
     create: yes
     owner:  '{{ user_name }}'
-    group:  '{{ user_name }}'
+    group:  '{{ user_group }}'
   with_items: '{{ bash.source }}'

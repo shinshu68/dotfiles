@@ -1,4 +1,2 @@
 # homebrew.brewfile は group_vars/all.yml で設定する (空では動かないので、既定値を置かない)
-
-# Apple Silicon の Homebrew のインストール先
-homebrew_prefix: /opt/homebrew
+# Homebrew のインストール先 (homebrew_prefix) は、ほかのロールの PATH にも使うので playbook.yml で設定する
