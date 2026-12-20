@@ -1,3 +1,5 @@
+name: dotfiles
+
 services:
     # 作業中のリポジトリをマウントして playbook を試す
     ansible:
