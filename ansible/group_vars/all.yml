@@ -1,16 +1,17 @@
 apt:
-  keyrings:
-    - url:  https://cli.github.com/packages/githubcli-archive-keyring.gpg
-      dest: /etc/apt/keyrings/githubcli-archive-keyring.gpg
-    # mise の鍵は ASCII 形式なので、apt が読めるように拡張子を .asc にする
-    - url:  https://mise.jdx.dev/gpg-key.pub
-      dest: /etc/apt/keyrings/mise-archive-keyring.asc
-
   repositories:
-    - repo:     deb [arch=amd64 signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main
-      filename: github-cli
-    - repo:     deb [arch=amd64 signed-by=/etc/apt/keyrings/mise-archive-keyring.asc] https://mise.jdx.dev/deb stable main
-      filename: mise
+    - name:          github-cli
+      uris:          https://cli.github.com/packages
+      suites:        stable
+      components:    main
+      architectures: amd64
+      signed_by:     https://cli.github.com/packages/githubcli-archive-keyring.gpg
+    - name:          mise
+      uris:          https://mise.jdx.dev/deb
+      suites:        stable
+      components:    main
+      architectures: amd64
+      signed_by:     https://mise.jdx.dev/gpg-key.pub
 
   packages:
     # Codex CLI のサンドボックスが使う (ないと同梱版で動くが、毎回警告が出る)

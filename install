@@ -87,9 +87,8 @@ install_ansible() {
     if is_macos; then
         "$BREW" install ansible
     else
-        # software-properties-common と gnupg は playbook で PPA を追加するときに使う
         sudo apt-get update
-        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ansible git curl gnupg software-properties-common
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ansible git curl
     fi
 
     e_done "Install ansible"
