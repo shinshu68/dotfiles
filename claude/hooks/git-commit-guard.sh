@@ -32,7 +32,7 @@ case "$branch" in
         ;;
 esac
 
-env_files=$(git diff --cached --name-only |
+env_files=$(git diff --cached --name-only --diff-filter=d |
     grep -E '(^|/)\.env(\.[^/]+)?$' |
     grep -Ev '\.env\.(example|sample|template)$')
 if [ -n "$env_files" ]; then
