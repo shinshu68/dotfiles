@@ -269,6 +269,11 @@ docker compose run --rm ansible
 docker compose run --rm vanilla
 ```
 
+## macOS 向けの変更を確認する
+macOS は Docker で動かせないので、GitHub Actions (`.github/workflows/macos.yml`) で確認します。install や ansible などの変更を push すると、macOS のランナーで install スクリプトを2回実行し、リンク・fish・VS Code の拡張機能を確かめます。
+
+ランナーには Homebrew が最初から入っているので、Homebrew のインストールだけは確かめられません。
+
 ## Windows 側の変更を確認する
 install.ps1 は、clone したリポジトリから実行すると、GitHub Pages ではなく手元の `windows/` のファイルを使います。ブランチの変更は、WSL のリポジトリを指定して PowerShell で試せます。
 
