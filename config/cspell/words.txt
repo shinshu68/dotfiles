@@ -237,6 +237,7 @@ islnk
 jaist
 keyrings
 libasound
+libatomic
 libbz
 LIBGL
 libncurses

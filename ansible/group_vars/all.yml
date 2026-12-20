@@ -20,6 +20,8 @@ apt:
     - gh
     - git
     - jq
+    # mise で入れる Node.js が使う (WSL の Ubuntu には最初から入っていない)
+    - libatomic1
     - mise
     - neovim
     - python3-apt
