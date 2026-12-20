@@ -269,6 +269,8 @@ docker compose run --rm ansible
 docker compose run --rm vanilla
 ```
 
+install や ansible などの変更を push すると、GitHub Actions (`.github/workflows/ubuntu.yml`) でも `vanilla` のコンテナで install スクリプトを2回実行し、リンクと fish を確かめます。Windows 側にリンクする処理は、WSL の中でしか動かないので確かめられません。
+
 ## macOS 向けの変更を確認する
 macOS は Docker で動かせないので、GitHub Actions (`.github/workflows/macos.yml`) で確認します。install や ansible などの変更を push すると、macOS のランナーで install スクリプトを2回実行し、リンク・fish・VS Code の拡張機能を確かめます。
 

@@ -1,0 +1,73 @@
+name: Ubuntu
+
+on:
+  push:
+    paths:
+      - .github/workflows/ubuntu.yml
+      - install
+      - agents/**
+      - ansible/**
+      - codex/**
+      - config/bash/**
+      - config/fish/**
+      - config/git/**
+      - config/mise/**
+      - config/nvim/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      # mise が GitHub の Releases を調べるときに、未認証の回数制限に当たらないようにする
+      MISE_GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # ランナーには多くのパッケージが最初から入っていて、playbook に足りないパッケージがあっても気づけないので、
+      # 何も入っていないコンテナの中で試す
+      - name: Start container
+        run: |
+          docker build -t dotfiles-vanilla ansible/Dockerfiles/vanilla
+          docker run -d --name dotfiles -e MISE_GITHUB_TOKEN -v "$GITHUB_WORKSPACE:/src:ro" dotfiles-vanilla sleep infinity
+
+      # ~/dotfiles があれば install は clone しないので、push したコミットで試せる
+      - name: Put dotfiles in home
+        run: docker exec dotfiles cp -R /src /home/shinshu/dotfiles
+
+      - name: Install
+        run: docker exec dotfiles bash dotfiles/install
+
+      - name: Install again
+        run: docker exec dotfiles bash dotfiles/install
+
+      - name: Check links
+        run: |
+          docker exec dotfiles bash -ec '
+            for path in .config/fish/config.fish .config/mise .config/git/config .config/nvim .claude/CLAUDE.md .codex/AGENTS.md; do
+              test -L "$HOME/$path"
+              test -e "$HOME/$path"
+            done
+          '
+
+      - name: Check fish
+        run: |
+          docker exec dotfiles fish -ic '
+            for c in claude codex direnv gh go mise node nvim python uv
+              type -q $c; or begin; echo "$c: not found"; exit 1; end
+            end
+            node --version; or exit 1
+            test "$EDITOR" = nvim; or exit 1
+          ' 2> /tmp/fish-stderr
+          cat /tmp/fish-stderr
+          test ! -s /tmp/fish-stderr
