@@ -35,7 +35,6 @@ if command -q mise
     mise activate fish | source
 end
 
-set -x PATH $HOME/dotfiles/bin $PATH
 set -x XDG_CONFIG_HOME $HOME/.config
 set -x XDG_CACHE_HOME $HOME/.cache
 set -x USER_ID (id -u)
