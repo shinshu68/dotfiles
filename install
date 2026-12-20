@@ -126,7 +126,10 @@ download_dotfiles() {
 
 run_ansible() {
     echo 'run Ansible...'
-    "$DOTPATH/ansible/run.sh"
+    if ! "$DOTPATH/ansible/run.sh"; then
+        echo 'run Ansible: failed' >&2
+        exit 1
+    fi
     e_done "run Ansible"
 }
 
