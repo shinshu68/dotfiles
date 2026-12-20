@@ -12,7 +12,7 @@
     dest:    '{{ home_path }}/{{ item.item }}'
     state:   directory
     owner:   '{{ user_name }}'
-    group:   '{{ user_name }}'
+    group:   '{{ user_group }}'
     recurse: yes
   loop_control:
     label: '~/{{ item.item }}'
@@ -42,7 +42,7 @@
     src:   '{{ dotfiles_path }}/{{ item.key }}'
     dest:  '{{ home_path }}/{{ item.value }}'
     owner: '{{ user_name }}'
-    group: '{{ user_name }}'
+    group: '{{ user_group }}'
     state: link
     force: yes
   loop_control:
@@ -55,7 +55,7 @@
     path:              '{{ home_path }}/{{ item }}'
     state:             touch
     owner:             '{{ user_name }}'
-    group:             '{{ user_name }}'
+    group:             '{{ user_group }}'
     modification_time: preserve
     access_time:       preserve
   loop_control:

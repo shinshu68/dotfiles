@@ -3,6 +3,12 @@
 DOTPATH=~/dotfiles; export DOTPATH
 GITHUB_URL="https://github.com/shinshu68/dotfiles.git"; export GITHUB_URL
 MIRROR_URL="http://ftp.jaist.ac.jp/pub/Linux/ubuntu/"
+# Apple Silicon の Homebrew の場所
+BREW=/opt/homebrew/bin/brew
+
+is_macos() {
+    [ "$(uname)" = Darwin ]
+}
 
 is_exists() {
     which "$1" >/dev/null 2>&1
@@ -51,6 +57,25 @@ set_apt_mirror() {
     e_done "Set apt mirror"
 }
 
+install_homebrew() {
+    if [ -x "$BREW" ]; then
+        echo 'Already installed Homebrew'
+    else
+        echo 'Installing Homebrew...'
+
+        # Xcode Command Line Tools (git など) も、なければこのインストーラーが入れる
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+        if [ ! -x "$BREW" ]; then
+            echo "$BREW: not found"
+            exit 1
+        fi
+        e_done "Install Homebrew"
+    fi
+
+    eval "$("$BREW" shellenv)"
+}
+
 install_ansible() {
     if is_exists "ansible"; then
         echo 'Already installed ansible'
@@ -59,9 +84,13 @@ install_ansible() {
 
     echo 'Installing ansible...'
 
-    # software-properties-common と gnupg は playbook で PPA を追加するときに使う
-    sudo apt-get update
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ansible git curl gnupg software-properties-common
+    if is_macos; then
+        "$BREW" install ansible
+    else
+        # software-properties-common と gnupg は playbook で PPA を追加するときに使う
+        sudo apt-get update
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ansible git curl gnupg software-properties-common
+    fi
 
     e_done "Install ansible"
 }
@@ -97,13 +126,20 @@ download_dotfiles() {
 
 run_ansible() {
     echo 'run Ansible...'
-    "$DOTPATH/ansible/run.sh"
+    if ! "$DOTPATH/ansible/run.sh"; then
+        echo 'run Ansible: failed' >&2
+        exit 1
+    fi
     e_done "run Ansible"
 }
 
 main() {
     print_dotfiles_header
-    set_apt_mirror
+    if is_macos; then
+        install_homebrew
+    else
+        set_apt_mirror
+    fi
     install_ansible
     download_dotfiles
     run_ansible

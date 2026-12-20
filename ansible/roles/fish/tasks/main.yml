@@ -1,17 +1,19 @@
-- name: add fish repository
-  become: yes
-  apt_repository:
-    repo:         'ppa:fish-shell/release-4'
-    state:        present
-    update_cache: yes
+- block:
+  - name: add fish repository
+    become: yes
+    apt_repository:
+      repo:         'ppa:fish-shell/release-4'
+      state:        present
+      update_cache: yes
 
-- name: install fish
-  become: yes
-  apt:
-    name:             ['fish', 'curl']
-    state:            latest
-    update_cache:     yes
-    cache_valid_time: 3600
+  - name: install fish
+    become: yes
+    apt:
+      name:             ['fish', 'curl']
+      state:            latest
+      update_cache:     yes
+      cache_valid_time: 3600
+  when: ansible_facts.os_family == 'Debian'
 
 - name: create fish config directories
   file:
@@ -43,7 +45,7 @@
     src:   '{{ dotfiles_fish_config_path }}{{ item }}'
     dest:  '{{ home_path }}/.config/fish/{{ item }}'
     owner: '{{ user_name }}'
-    group: '{{ user_name }}'
+    group: '{{ user_group }}'
     state: link
     force: yes
   with_items: '{{ fish_link_files }}'

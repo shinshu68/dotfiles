@@ -1,10 +1,10 @@
 # dotfiles
 shinshu68's dotfiles
 
-WSL2 の Ubuntu 24.04 と、その Windows 側の環境向けです。Windows 側は winget configure、WSL 側は ansible でセットアップします。
+WSL2 の Ubuntu 24.04 とその Windows 側の環境、Apple Silicon の macOS 向けです。Windows 側は winget configure、WSL 側と macOS は ansible でセットアップします。
 
 ## Install
-Windows 側 → WSL 側の順に実行します。どちらも何度実行しても、終わっている手順は飛ばします。
+Windows の PC では Windows 側 → WSL 側の順に、Mac では macOS の手順だけを実行します。どれも何度実行しても、終わっている手順は飛ばします。
 
 ### 1. Windows 側
 PowerShell で実行します。
@@ -42,6 +42,22 @@ install スクリプトは次の順に実行します。
 2. ansible をインストールする
 3. このリポジトリを `~/dotfiles` に clone する
 4. ansible の playbook を実行する (途中で sudo のパスワードを聞かれます)
+
+### macOS
+ターミナルで実行します。WSL 側と同じ install スクリプトが、OS を見分けて動きます。
+
+```shell
+bash -c "$(curl -fsSL https://shinshu68.github.io/dotfiles/install)"
+```
+
+install スクリプトは次の順に実行します。
+
+1. [Homebrew](https://brew.sh/) をインストールする (Mac のパスワードを聞かれます。Xcode Command Line Tools がなければ一緒に入ります)
+2. ansible をインストールする
+3. このリポジトリを `~/dotfiles` に clone する
+4. ansible の playbook を実行する
+
+Homebrew で入れるパッケージは `mac/Brewfile` に書きます。
 
 ## Windows 側に入れるアプリ
 | ファイル | 入れる PC |
@@ -92,13 +108,14 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 ## ansible のロール
 | ロール | 内容 |
 |---|---|
-| apt | 基本的なパッケージのインストール |
+| homebrew | `mac/Brewfile` に書いたパッケージのインストール (macOS のときだけ) |
+| apt | 基本的なパッケージのインストール (Ubuntu のときだけ) |
 | fish | fish と fisher のインストール、fish の設定ファイルのリンク、fisher プラグインのインストール (プラグインの一覧は `config/fish/fish_plugins`) |
 | bash | bash の設定ファイルのリンク、`~/.bashrc` への読み込み処理の追記 (プロンプトは `config/bash/prompt.bash`) |
 | mise | mise の設定ファイルのリンク、Python・Node.js・Go・uv・npm パッケージのインストール (一覧は `config/mise/config.toml`) |
 | pip | pip パッケージのインストール (mise の Python に入れる) |
 | claude | Claude Code のインストール、`~/.claude` への設定ファイルのリンク、Codex 用の `~/.codex/AGENTS.md` の生成とリンク (WSL のときは Windows 側にもリンク) |
-| vscode | Windows 側の VS Code への settings.json・スペルチェック辞書のリンク、拡張機能のインストール (WSL のときだけ) |
+| vscode | VS Code への settings.json のリンクと拡張機能のインストール。WSL では Windows 側の VS Code に、スペルチェック辞書と一緒にリンクする。macOS ではその Mac の VS Code に入れる (VS Code が入っていなければ、拡張機能のインストールは飛ばす) |
 | windows_terminal | Windows Terminal の設定ファイルへの、足りないアクションとキーの割り当ての追加 (WSL のときだけ。ファイル全体は管理しない) |
 | link | cspell / nvim / git の設定ファイルのリンク |
 
@@ -123,6 +140,16 @@ ansible-tag fish
 chsh -s /usr/bin/fish
 ```
 
+macOS では、Homebrew の fish を `/etc/shells` に足してから変えます。
+
+```shell
+echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+```
+
+```shell
+chsh -s /opt/homebrew/bin/fish
+```
+
 ### SSH の設定
 WSL と Windows のそれぞれで鍵を作ります。WSL では Ubuntu で実行します。
 
@@ -134,6 +161,14 @@ Windows では PowerShell で実行します (Windows に標準で入ってい�
 
 ```powershell
 ssh-keygen -t ed25519
+```
+
+macOS では、fish は ssh-agent を起動せず、OS が起動した ssh-agent を使います。鍵を作ったあと、`~/.ssh/config` に次を書くと、初めて鍵を使うときに聞かれたパスフレーズがキーチェーンに保存され、以後は聞かれません。
+
+```text
+Host *
+  UseKeychain yes
+  AddKeysToAgent yes
 ```
 
 ### Git のユーザーを設定する
@@ -233,6 +268,11 @@ docker compose run --rm ansible
 ```shell
 docker compose run --rm vanilla
 ```
+
+## macOS 向けの変更を確認する
+macOS は Docker で動かせないので、GitHub Actions (`.github/workflows/macos.yml`) で確認します。install や ansible などの変更を push すると、macOS のランナーで install スクリプトを2回実行し、リンク・fish・VS Code の拡張機能を確かめます。
+
+ランナーには Homebrew が最初から入っているので、Homebrew のインストールだけは確かめられません。
 
 ## Windows 側の変更を確認する
 install.ps1 は、clone したリポジトリから実行すると、GitHub Pages ではなく手元の `windows/` のファイルを使います。ブランチの変更は、WSL のリポジトリを指定して PowerShell で試せます。

@@ -6,6 +6,9 @@
 # 対話シェル以外では何もしない
 [[ $- == *i* ]] || return 0
 
+# macOS 標準の bash 3.2 には、ジョブ数の取得に使う ${var@P} (bash 4.4 以降) がない
+(( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 404 )) || return 0
+
 # ---- 設定 (必要なら ~/.bashrc で source する前に上書きする) ----
 # 1: パスの途中のディレクトリを先頭1文字に短縮する / 0: 短縮しない
 : "${PROMPT_SHORTEN_PATH:=1}"

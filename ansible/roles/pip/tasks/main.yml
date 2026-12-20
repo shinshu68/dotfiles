@@ -5,11 +5,11 @@
   register: mise_pip
   changed_when: False
   check_mode: no
-  when: pip.packages
+  when: pip.packages | length > 0
 
 - name: pip install
   pip:
     name:       '{{ pip.packages }}'
     state:      latest
     executable: '{{ mise_pip.stdout }}'
-  when: pip.packages
+  when: pip.packages | length > 0

@@ -8,7 +8,7 @@
   loop_control:
     label: '{{ item.dest }}'
   with_items: '{{ apt.keyrings }}'
-  when: apt.keyrings
+  when: apt.keyrings | length > 0
 
 - name: apt add repositories
   become: yes
@@ -19,7 +19,7 @@
   loop_control:
     label: '{{ item.repo }}'
   with_items: '{{ apt.repositories }}'
-  when: apt.repositories
+  when: apt.repositories | length > 0
 
 - name: apt install
   become: yes
@@ -27,5 +27,5 @@
     name:             '{{ apt.packages }}'
     update_cache:     yes
     cache_valid_time: 3600
-  when: apt.packages
+  when: apt.packages | length > 0
 

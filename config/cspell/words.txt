@@ -170,7 +170,7 @@ SETUID
 svgz
 tzst
 xspf
-# fish・tmux の設定で使う関数名・変数名・コマンドのオプション (一部は以前の設定で使っていたもの)
+# fish・tmux の設定で使う関数名・変数名・コマンドのオプション・サブコマンド名 (一部は以前の設定で使っていたもの)
 abefnrtv
 argparse
 atcoder
@@ -187,6 +187,7 @@ numstat
 psdefunct
 RTUN
 setw
+shellenv
 SHLVL
 superproject
 tmpl

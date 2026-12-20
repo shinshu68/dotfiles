@@ -1,0 +1,73 @@
+name: macOS
+
+on:
+  push:
+    paths:
+      - .github/workflows/macos.yml
+      - install
+      - agents/**
+      - ansible/**
+      - codex/**
+      - config/bash/**
+      - config/fish/**
+      - config/git/**
+      - config/mise/**
+      - mac/**
+      - vscode/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      # mise が GitHub の Releases を調べるときに、未認証の回数制限に当たらないようにする
+      MISE_GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # ~/dotfiles があれば install は clone しないので、push したコミットで試せる
+      - name: Put dotfiles in home
+        run: cp -R "$GITHUB_WORKSPACE" ~/dotfiles
+
+      # Brewfile には入れていないが、vscode ロールの拡張機能のインストールまで確かめるために入れる
+      - name: Install VS Code
+        run: brew install --cask visual-studio-code
+
+      - name: Install
+        run: /bin/bash ~/dotfiles/install
+
+      - name: Install again
+        run: /bin/bash ~/dotfiles/install
+
+      - name: Check links
+        run: |
+          for path in .config/fish/config.fish .config/mise .config/git/config .claude/CLAUDE.md .codex/AGENTS.md \
+            'Library/Application Support/Code/User/settings.json'; do
+            test -L "$HOME/$path"
+            test -e "$HOME/$path"
+          done
+
+      - name: Check fish
+        run: |
+          /opt/homebrew/bin/fish -ic '
+            for c in brew direnv mise nvim node python
+              type -q $c; or begin; echo "$c: not found"; exit 1; end
+            end
+            test "$EDITOR" = nvim; or exit 1
+            string match -qr "^\d{8}\$" (today -1); or exit 1
+          ' 2> /tmp/fish-stderr
+          cat /tmp/fish-stderr
+          test ! -s /tmp/fish-stderr
+
+      - name: Check VS Code extensions
+        run: /opt/homebrew/bin/code --list-extensions | grep -ix local.cspell-dict-syntax
