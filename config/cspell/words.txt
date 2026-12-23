@@ -491,10 +491,13 @@ Segoe
 
 # ===== fern-rove =====
 # Android・Flutter の開発で使うライブラリ名・ツール名・コマンド名・API 名・パッケージ名 (プラグイン ID に含まれる作者名を含む)
+Animatable
 BROWSABLE
+drawscope
 foojay
 Geolocation
 getprop
+hapticfeedback
 inappwebview
 Jetpack
 jlleitschuh
@@ -524,7 +527,10 @@ Fscan
 Fsdcard
 # アイコン集 Material Symbols の配布元のフォルダ名 (CLAUDE.md)
 materialsymbolsoutlined
-# その他 (改造版アプリの名前 ReVanced の一部、例示用のドメイン名)
+# HTML・JavaScript の属性名・イベント名 (UIテストの中のページ)
+onfocus
+# その他 (改造版アプリの名前 ReVanced の一部、例示用のドメイン名、証明書エラーの確認用サイトの名前)
+badssl
 notexample
 Vanced
 
