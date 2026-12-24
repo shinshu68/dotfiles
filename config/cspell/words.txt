@@ -504,6 +504,7 @@ jlleitschuh
 ktlint
 sdcard
 viewinterop
+WEBP
 # 受け入れ条件の ID の接頭辞 (docs/plan.md・docs/roadmap.md)
 XHIST
 # このアプリの名前 (アプリケーション ID・namespace の一部)
