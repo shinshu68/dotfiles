@@ -1,6 +1,8 @@
 ---
 name: chat-dev
 description: Claude Code でプラグイン・mod の開発を頼まれたときに、直接開発せず、デスクトップ版 Claude のチャットで開発するための手順と構想をマークダウンの資料にまとめ、Windows の %USERPROFILE%\chat-dev に置いて止まるスキル。新規作成も、既存のプラグイン・mod への変更 (小さな修正を含む) も対象。ユーザーが「/chat-dev」と入力したとき、または「プラグインを作って」「この mod に機能を足して」「mod を作りたい」「プラグインのこの動きを直して」のように、プラグイン・mod の開発や修正を頼んだときは必ずこのスキルを使うこと。plugin-authoring や cowork-plugin を使うよう頼まれた場合も、こちらを優先する。スキル (SKILL.md) の作成・修正は対象外で、Claude Code で直接行う。
+metadata:
+  local-only: "true"
 ---
 
 # chat-dev

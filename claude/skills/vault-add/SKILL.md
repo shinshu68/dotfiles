@@ -1,6 +1,8 @@
 ---
 name: vault-add
 description: 作業中に見つけた、特定の技術・ライブラリ・環境だけで効く知見を、知見 vault (Obsidian の knowledge-vault) に追加するスキル。同じ知見のノートを探して追加案を見せ、了承を得てから、ノートと索引を書いてコミット・push まで行う。ユーザーが「/vault-add」と入力したとき、または「これ vault に書いておいて」「知見として残しておきたい」「ノートに追記して」「vault のノートを直して」のように言ったときは必ずこのスキルを使うこと。Claude が作業中に技術固有の知見 (原因の分かった不具合や、ハマりどころとその対処など) を見つけて、vault への追加を提案するときにも使う。全プロジェクト共通の進め方の教訓を ~/.claude/CLAUDE.md に書く作業は global-memory の役目なので、そちらを使う。
+metadata:
+  local-only: "true"
 ---
 
 # vault-add — 知見 vault に追加する

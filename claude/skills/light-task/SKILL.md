@@ -2,6 +2,8 @@
 name: light-task
 description: 引数で頼まれた軽い作業1件に限り、usage-guard mod が付ける使用量制限の通知 (5時間枠・7日枠) を受けても、グローバルの CLAUDE.md の「使用量制限」の決まりで止まらずに最後まで進めるスキル。作業の前と途中で軽い作業に収まるかを見積もり、収まらなければ止まって確認する。作業中に通知を受けたら、完了報告にその内容を添える。ユーザーが「/light-task 〜」と入力したときに使う。Claude の判断では使わない。
 disable-model-invocation: true
+metadata:
+  local-only: "true"
 ---
 
 # light-task

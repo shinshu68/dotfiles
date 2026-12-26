@@ -7,6 +7,11 @@
 #
 # 使い方: skill-push <スキル名> [<スキル名> ...]
 #   引数なし、または -h/--help で使い方と、コピーできるスキルの一覧を表示する。
+#   --list でスキル名だけを1行ずつ表示する (シェルの補完が使う)。
+#
+# Claude Code だけで使うスキルは、SKILL.md の frontmatter に次のように書くと対象から外れる:
+#   metadata:
+#     local-only: "true"
 #
 # 環境変数で場所を変えられる:
 #   SKILL_PUSH_SRC  コピー元 (既定: ~/dotfiles/claude/skills)
@@ -15,13 +20,30 @@ set -eo pipefail
 
 src_root="${SKILL_PUSH_SRC:-$HOME/dotfiles/claude/skills}"
 
+# 本文に書かれた frontmatter の例を拾わないように、先頭の --- から次の --- までだけを見る
+is_local_only() {
+  awk '
+    NR == 1 { if ($0 !~ /^---/) exit; next }
+    /^---/ { exit }
+    /^[^ ]/ { in_metadata = /^metadata:/ }
+    in_metadata && /^ +local-only: *"?true"?[ \r]*$/ { found = 1 }
+    END { exit !found }
+  ' "$1"
+}
+
+list_skills() {
+  local dir
+  for dir in "$src_root"/*/; do
+    if [[ -f $dir/SKILL.md ]] && ! is_local_only "$dir/SKILL.md"; then
+      basename "$dir"
+    fi
+  done
+}
+
 usage() {
   echo '使い方: skill-push <スキル名> [<スキル名> ...]'
   echo "コピーできるスキル ($src_root):"
-  local dir
-  for dir in "$src_root"/*/; do
-    [[ ! -f $dir/SKILL.md ]] || echo "  $(basename "$dir")"
-  done
+  list_skills | sed 's/^/  /'
 }
 
 if (( $# == 0 )); then
@@ -35,11 +57,16 @@ names=()
 for arg in "$@"; do
   case $arg in
     -h|--help) usage; exit 0 ;;
+    --list) list_skills; exit 0 ;;
     -*) echo "エラー: 不明なオプションです: $arg" >&2; exit 1 ;;
   esac
   name="$(basename "$arg")"
   if [[ ! -f $src_root/$name/SKILL.md ]]; then
     echo "エラー: $src_root/$name/SKILL.md が見つかりません" >&2
+    exit 1
+  fi
+  if is_local_only "$src_root/$name/SKILL.md"; then
+    echo "エラー: $name は Claude Code だけで使うスキル (local-only) なので送れません" >&2
     exit 1
   fi
   case " ${names[*]} " in
