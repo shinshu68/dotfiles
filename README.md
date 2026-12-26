@@ -126,30 +126,24 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 ロール名をタグとして指定します。
 
 ```shell
-~/dotfiles/ansible/run.sh --tags fish
+~/dotfiles/ansible/run.sh --tags zsh
 ```
 
 `bin/` の `ansible-tag` コマンドでも実行できます。
 
 ```shell
-ansible-tag fish
+ansible-tag zsh
 ```
 
 ## 手動でやること
-### ログインシェルを fish にする
-```shell
-chsh -s /usr/bin/fish
-```
-
-macOS では、Homebrew の fish を `/etc/shells` に足してから変えます。
+### ログインシェルを zsh にする
+macOS は最初から zsh なので、Ubuntu だけで実行します。
 
 ```shell
-echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+chsh -s /usr/bin/zsh
 ```
 
-```shell
-chsh -s /opt/homebrew/bin/fish
-```
+Claude Code が実行するコマンドは、ログインシェルに関係なく bash で動きます (`claude/settings.json` の `CLAUDE_CODE_SHELL` で指定しています)。
 
 ### SSH の設定
 WSL と Windows のそれぞれで鍵を作ります。WSL では Ubuntu で実行します。
@@ -164,7 +158,7 @@ Windows では PowerShell で実行します (Windows に標準で入ってい�
 ssh-keygen -t ed25519
 ```
 
-macOS では、fish は ssh-agent を起動せず、OS が起動した ssh-agent を使います。鍵を作ったあと、`~/.ssh/config` に次を書くと、初めて鍵を使うときに聞かれたパスフレーズがキーチェーンに保存され、以後は聞かれません。
+macOS では、zsh は ssh-agent を起動せず、OS が起動した ssh-agent を使います。鍵を作ったあと、`~/.ssh/config` に次を書くと、初めて鍵を使うときに聞かれたパスフレーズがキーチェーンに保存され、以後は聞かれません。
 
 ```text
 Host *

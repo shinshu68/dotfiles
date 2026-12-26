@@ -123,7 +123,7 @@ C:\Users\<ユーザー名>\chat-dev\<名前>.md
 
 ### 実行環境
 
-- Claude Code は WSL2 (Ubuntu) と Windows の両方で使う。WSL ではシェルは fish だが、Claude Code が実行するコマンドは bash で動く。Windows では Claude Code が実行するコマンドは Git Bash で動く
+- Claude Code は WSL2 (Ubuntu) と Windows の両方で使う。WSL ではシェルは zsh だが、Claude Code が実行するコマンドは bash で動く。Windows では Claude Code が実行するコマンドは Git Bash で動く
 - <このプラグイン・mod に関係する環境の事実>
 
 ## <構想 (新規のとき) / 直す内容 (既存の変更のとき)>
