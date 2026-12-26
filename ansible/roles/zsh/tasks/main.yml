@@ -1,0 +1,7 @@
+# zsh とプラグインは apt ロール・homebrew ロールで、Starship は mise ロールで入れる
+- name: link zsh config files
+  import_role:
+    name: link
+  vars:
+    link_items: '{{ zsh.link }}'
+    local_files_items: []

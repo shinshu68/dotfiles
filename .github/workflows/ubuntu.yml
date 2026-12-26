@@ -7,12 +7,15 @@ on:
       - install
       - agents/**
       - ansible/**
+      - bin/**
       - codex/**
       - config/bash/**
       - config/fish/**
       - config/git/**
       - config/mise/**
       - config/nvim/**
+      - config/starship.toml
+      - config/zsh/**
   workflow_dispatch:
 
 permissions:
@@ -54,7 +57,7 @@ jobs:
       - name: Check links
         run: |
           docker exec dotfiles bash -ec '
-            for path in .config/fish/config.fish .config/mise .config/git/config .config/nvim .claude/CLAUDE.md .codex/AGENTS.md; do
+            for path in .config/fish/config.fish .config/starship.toml .zshrc .config/mise .config/git/config .config/nvim .claude/CLAUDE.md .codex/AGENTS.md; do
               test -L "$HOME/$path"
               test -e "$HOME/$path"
             done
@@ -71,3 +74,18 @@ jobs:
           ' 2> /tmp/fish-stderr
           cat /tmp/fish-stderr
           test ! -s /tmp/fish-stderr
+
+      - name: Check zsh
+        run: |
+          docker exec dotfiles zsh -ic '
+            for c in ansible-tag claude codex direnv gh go mise node nvim python starship uv; do
+              whence $c >/dev/null || { echo "$c: not found"; exit 1; }
+            done
+            for w in autosuggest-accept bracketed-paste; do
+              [[ -n ${widgets[$w]} ]] || { echo "$w: no widget"; exit 1; }
+            done
+            [[ -n $ZSH_HIGHLIGHT_VERSION ]] || { echo "no highlighting"; exit 1; }
+            [[ $EDITOR == nvim && $PROMPT == *starship* ]] || exit 1
+          ' 2> /tmp/zsh-stderr
+          cat /tmp/zsh-stderr
+          test ! -s /tmp/zsh-stderr

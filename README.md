@@ -112,7 +112,8 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 | apt | 基本的なパッケージのインストール (Ubuntu のときだけ) |
 | fish | fish と fisher のインストール、fish の設定ファイルのリンク、fisher プラグインのインストール (プラグインの一覧は `config/fish/fish_plugins`) |
 | bash | bash の設定ファイルのリンク、`~/.bashrc` への読み込み処理の追記 (プロンプトは `config/bash/prompt.bash`) |
-| mise | mise の設定ファイルのリンク、Python・Node.js・Go・uv・npm パッケージのインストール (一覧は `config/mise/config.toml`) |
+| zsh | zsh と Starship の設定ファイルのリンク (zsh とプラグインは apt・homebrew ロールで、Starship は mise ロールで入れる) |
+| mise | mise の設定ファイルのリンク、Python・Node.js・Go・uv・Starship・npm パッケージのインストール (一覧は `config/mise/config.toml`) |
 | pip | pip パッケージのインストール (mise の Python に入れる) |
 | claude | Claude Code のインストール、`~/.claude` への設定ファイルのリンク、Codex 用の `~/.codex/AGENTS.md` の生成とリンク (WSL のときは Windows 側にもリンク) |
 | vscode | VS Code への settings.json のリンクと拡張機能のインストール。WSL では Windows 側の VS Code に、スペルチェック辞書と一緒にリンクする。macOS ではその Mac の VS Code に入れる (VS Code が入っていなければ、拡張機能のインストールは飛ばす) |
@@ -269,10 +270,10 @@ docker compose run --rm ansible
 docker compose run --rm vanilla
 ```
 
-install や ansible などの変更を push すると、GitHub Actions (`.github/workflows/ubuntu.yml`) でも `vanilla` のコンテナで install スクリプトを2回実行し、リンクと fish を確かめます。Windows 側にリンクする処理は、WSL の中でしか動かないので確かめられません。
+install や ansible などの変更を push すると、GitHub Actions (`.github/workflows/ubuntu.yml`) でも `vanilla` のコンテナで install スクリプトを2回実行し、リンク・fish・zsh を確かめます。Windows 側にリンクする処理は、WSL の中でしか動かないので確かめられません。
 
 ## macOS 向けの変更を確認する
-macOS は Docker で動かせないので、GitHub Actions (`.github/workflows/macos.yml`) で確認します。install や ansible などの変更を push すると、macOS のランナーで install スクリプトを2回実行し、リンク・fish・VS Code の拡張機能を確かめます。
+macOS は Docker で動かせないので、GitHub Actions (`.github/workflows/macos.yml`) で確認します。install や ansible などの変更を push すると、macOS のランナーで install スクリプトを2回実行し、リンク・fish・zsh・VS Code の拡張機能を確かめます。
 
 ランナーには Homebrew が最初から入っているので、Homebrew のインストールだけは確かめられません。
 
