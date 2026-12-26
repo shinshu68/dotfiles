@@ -1,0 +1,4 @@
+#compdef skill-push
+local -a skills
+skills=(${SKILL_PUSH_SRC:-$HOME/dotfiles/claude/skills}/*/SKILL.md(N:h:t))
+_arguments '(-h --help)'{-h,--help}'[使い方とスキル一覧を表示]' '*:スキル:($skills)'
