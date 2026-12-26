@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# 変更をステージし、「:thumbsup: ディレクトリ名 ファイル名 ...」のメッセージでコミットする
+# 使い方: atcoder-commit [ファイル ...]   (省略時はカレントディレクトリ以下をすべてステージする)
+set -eo pipefail
+
+if (( $# == 0 )); then
+  git add .
+else
+  git add "$@"
+fi
+
+msg=":thumbsup: $(basename "$PWD")"
+count=0
+while IFS= read -r -d '' file; do
+  name="${file##*/}"
+  stem="${name%.*}"
+  # .gitignore のような名前は拡張子とみなさない
+  msg+=" ${stem:-$name}"
+  count=$((count + 1))
+done < <(git diff --cached --name-only -z)
+
+if (( count == 0 )); then
+  echo "コミットする変更がありません"
+  exit 1
+fi
+
+git commit -m "$msg"

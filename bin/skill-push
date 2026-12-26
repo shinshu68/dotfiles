@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# dotfiles で管理しているスキルを、デスクトップ版 Claude へ反映するために
+# Windows 側の受け渡しフォルダ (%USERPROFILE%\skill-sync) へコピーする。
+# コピー後、デスクトップ版で /skill-sync を実行すると .skill にまとめて登録できる。
+# skill-import (デスクトップ版 → dotfiles) の逆向き。
+# git 管理下では .gitignore で除外されるファイルはコピーしない。
+#
+# 使い方: skill-push <スキル名> [<スキル名> ...]
+#   引数なし、または -h/--help で使い方と、コピーできるスキルの一覧を表示する。
+#
+# 環境変数で場所を変えられる:
+#   SKILL_PUSH_SRC  コピー元 (既定: ~/dotfiles/claude/skills)
+#   SKILL_SYNC_DIR  受け渡しフォルダ (既定: Windows の %USERPROFILE%\skill-sync)
+set -eo pipefail
+
+src_root="${SKILL_PUSH_SRC:-$HOME/dotfiles/claude/skills}"
+
+usage() {
+  echo '使い方: skill-push <スキル名> [<スキル名> ...]'
+  echo "コピーできるスキル ($src_root):"
+  local dir
+  for dir in "$src_root"/*/; do
+    [[ ! -f $dir/SKILL.md ]] || echo "  $(basename "$dir")"
+  done
+}
+
+if (( $# == 0 )); then
+  usage
+  exit 0
+fi
+
+# 先に全部の名前を確認してから、受け渡しフォルダを空にする
+# (途中で失敗して、前回分と今回分が混ざった状態にしないため)
+names=()
+for arg in "$@"; do
+  case $arg in
+    -h|--help) usage; exit 0 ;;
+    -*) echo "エラー: 不明なオプションです: $arg" >&2; exit 1 ;;
+  esac
+  name="$(basename "$arg")"
+  if [[ ! -f $src_root/$name/SKILL.md ]]; then
+    echo "エラー: $src_root/$name/SKILL.md が見つかりません" >&2
+    exit 1
+  fi
+  case " ${names[*]} " in
+    *" $name "*) ;;
+    *) names+=("$name") ;;
+  esac
+done
+
+# 受け渡しフォルダを決める (Windows のユーザーフォルダの下)
+dest="$SKILL_SYNC_DIR"
+if [[ -z $dest ]]; then
+  # cmd.exe は WSL 側のカレントディレクトリだと警告を出すため、/mnt/c で実行する
+  winhome="$(cd /mnt/c 2>/dev/null && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')" || winhome=
+  if [[ -z $winhome ]]; then
+    echo 'エラー: Windows のユーザーフォルダを取得できませんでした (SKILL_SYNC_DIR で指定できます)' >&2
+    exit 1
+  fi
+  dest="$(wslpath -u "$winhome")/skill-sync"
+fi
+
+# 受け渡しフォルダは毎回空にする。デスクトップ側は削除できないため、ここで片付ける
+mkdir -p "$dest"
+find "$dest" -mindepth 1 -delete
+
+exclude='^evals/|(^|/)__pycache__/|(^|/)[^/]*-workspace(/|$)|\.pyc$|\.skill$|(^|/)\.gitignore$'
+
+for name in "${names[@]}"; do
+  src="$src_root/$name"
+  mkdir -p "$dest/$name"
+  if git -C "$src" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    # cp や tar のディレクトリ丸ごとのコピーでは .gitignore を解釈できないので、git に一覧を出させる
+    files=()
+    while IFS= read -r -d '' file; do
+      # --cached には作業ツリーで削除済みのファイルも含まれる
+      [[ -e $src/$file ]] || continue
+      [[ $file =~ $exclude ]] || files+=("$file")
+    done < <(git -C "$src" ls-files -z --cached --others --exclude-standard -- .)
+    ignored="$(git -C "$src" ls-files --others --ignored --exclude-standard -- . | wc -l | tr -d ' ')"
+    # -h はシンボリックリンクを実体としてコピーするため
+    if ! printf '%s\0' "${files[@]}" | tar -C "$src" -ch --null -T - -f - | tar -C "$dest/$name" -xf -; then
+      echo "エラー: $name のコピーに失敗しました" >&2
+      exit 1
+    fi
+    echo "コピーしました: $name (${#files[@]} ファイル、.gitignore で除外 $ignored ファイル)"
+  else
+    if ! tar -C "$src" -ch \
+      --exclude=./evals --exclude='*-workspace' --exclude='*.skill' \
+      --exclude=__pycache__ --exclude='*.pyc' -f - . | tar -C "$dest/$name" -xf -; then
+      echo "エラー: $name のコピーに失敗しました" >&2
+      exit 1
+    fi
+    count="$(find "$dest/$name" -type f | wc -l | tr -d ' ')"
+    echo "コピーしました: $name ($count ファイル、git 管理外のため .gitignore は未適用)"
+  fi
+done
+
+echo "→ $dest"
+echo 'デスクトップ版 Claude で /skill-sync を実行すると反映できます'

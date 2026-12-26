@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Windows 側の受け渡しフォルダから、skill-export で書き出したスキルを dotfiles へ取り込む
+#
+# 使い方:
+#   skill-import              受け渡しフォルダにあるスキルをすべて取り込む
+#   skill-import <name> ...   指定したスキルだけ取り込む
+#   skill-import -l           受け渡しフォルダの中身を表示するだけ
+#
+# 環境変数で上書きできる:
+#   SKILL_EXPORT_DIR  受け渡しフォルダ (既定: Windows の %USERPROFILE%\skill-export)
+#   SKILL_DEST_DIR    取り込み先 (既定: ~/dotfiles/claude/skills)
+set -eo pipefail
+
+usage() {
+  echo 'usage: skill-import [-l] [-y] [name ...]'
+  echo '  -l, --list  受け渡しフォルダの中身を表示する'
+  echo '  -y, --yes   上書き時の確認を省略する'
+}
+
+list=0
+yes=0
+names=()
+while (( $# > 0 )); do
+  case $1 in
+    -h|--help) usage; exit 0 ;;
+    -l|--list) list=1 ;;
+    -y|--yes)  yes=1 ;;
+    --)        shift; names+=("$@"); break ;;
+    -*)        echo "skill-import: 不明なオプションです: $1" >&2; usage >&2; exit 1 ;;
+    *)         names+=("$1") ;;
+  esac
+  shift
+done
+
+src="$SKILL_EXPORT_DIR"
+if [[ -z $src ]]; then
+  # cmd.exe は WSL 側のカレントディレクトリだと警告を出すため、/mnt/c で実行する
+  winhome="$(cd /mnt/c 2>/dev/null && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')" || winhome=
+  if [[ -z $winhome ]]; then
+    echo 'skill-import: Windows のユーザーフォルダを取得できません。SKILL_EXPORT_DIR を設定してください' >&2
+    exit 1
+  fi
+  src="$(wslpath -u "$winhome")/skill-export"
+fi
+dest="${SKILL_DEST_DIR:-$HOME/dotfiles/claude/skills}"
+
+# 初回はフォルダを作るだけ (Claude 側からフォルダを接続できるようにするため)
+if [[ ! -d $src ]]; then
+  mkdir -p "$src"
+  echo "受け渡しフォルダを作成しました: $src"
+  echo 'デスクトップアプリでこのフォルダへのアクセスを許可すると、skill-export が書き出せるようになります'
+  exit 0
+fi
+
+if (( ${#names[@]} == 0 )); then
+  for dir in "$src"/*/; do
+    [[ -f $dir/SKILL.md ]] && names+=("$(basename "$dir")")
+  done
+fi
+
+if (( ${#names[@]} == 0 )); then
+  echo "取り込むスキルはありません ($src)"
+  exit 0
+fi
+if (( list )); then
+  printf '%s\n' "${names[@]}"
+  exit 0
+fi
+
+# diff の1行を「変更: 相対パス」「追加: 相対パス」「残る: 相対パス」に直して出力する
+# 引数: 取り込み元 取り込み先
+compare() {
+  local from="$1" to="$2" line path
+  # 日本語のロケールではメッセージが訳されて読み取れないので、英語で出させる
+  { LC_ALL=C diff -rq "$from" "$to" 2>/dev/null || true; } | while IFS= read -r line; do
+    case $line in
+      "Files $from/"*)
+        path="${line#"Files $from/"}"
+        echo "変更: ${path%%" and $to/"*}" ;;
+      "Only in $from: "*) echo "追加: ${line#"Only in $from: "}" ;;
+      "Only in $from/"*)
+        path="${line#"Only in $from/"}"
+        echo "追加: ${path/: //}" ;;
+      "Only in $to: "*) echo "残る: ${line#"Only in $to: "}" ;;
+      "Only in $to/"*)
+        path="${line#"Only in $to/"}"
+        echo "残る: ${path/: //}" ;;
+      *) echo "変更: $line" ;;
+    esac
+  done
+}
+
+for name in "${names[@]}"; do
+  from="$src/$name"
+  to="$dest/$name"
+  if [[ ! -f $from/SKILL.md ]]; then
+    echo "skill-import: $from に SKILL.md がありません。スキップします" >&2
+    continue
+  fi
+
+  if [[ -d $to ]]; then
+    result="$(compare "$from" "$to")"
+    # 変わるファイルだけ表示する (ローカルにしかないファイルは取り込みでは消さない)
+    changes="$(grep -v '^残る: ' <<< "$result" || true)"
+    only_local="$(sed -n 's/^残る: //p' <<< "$result")"
+    if [[ -z $changes ]]; then
+      echo "[$name] 変更なし"
+      rm -rf "$from"
+      continue
+    fi
+    echo "[$name] 更新される内容:"
+    sed 's/^/  /' <<< "$changes"
+    if (( ! yes )); then
+      read -r -p '  上書きしますか? [y/N] ' answer || answer=
+      if [[ $answer != [yY]* ]]; then
+        echo '  スキップしました'
+        continue
+      fi
+    fi
+    if [[ -n $only_local ]]; then
+      echo '  ローカルにだけあるファイル (削除はしません):'
+      sed 's/^/    /' <<< "$only_local"
+    fi
+  fi
+
+  mkdir -p "$to"
+  # /mnt/c のファイルは全部に実行権限があるように見えるため、権限は引き継がずに作る
+  cp -r --no-preserve=mode "$from/." "$to/"
+  # 実行権限はスクリプトにだけ付け直す
+  if [[ -d $to/scripts ]]; then
+    chmod +x "$to"/scripts/* 2>/dev/null || true
+  fi
+  # 取り込んだら受け渡しフォルダから消す (次回の書き出しに古いファイルが混ざらないように)
+  rm -rf "$from"
+  echo "[$name] $to に取り込みました"
+done

@@ -1,0 +1,4 @@
+#compdef ansible-tag
+local -a roles
+roles=($HOME/dotfiles/ansible/roles/*(/N:t))
+_describe 'ロール' roles

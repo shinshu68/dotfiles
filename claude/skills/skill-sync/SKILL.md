@@ -1,6 +1,6 @@
 ---
 name: skill-sync
-description: dotfiles側(WSLのClaude Codeなど)で更新したスキルを、デスクトップ版Claudeに登録されているスキルへ反映するスキル。WSLのfish関数 skill-push がWindowsの受け渡しフォルダ(%USERPROFILE%\skill-sync)に置いたスキルを読み込み、登録済みの版との差分を見せたうえで .skill ファイルにまとめて送り、「Save skill」ボタンで反映できるようにする。ユーザーが「/skill-sync」と入力したとき、または「skill-push したので反映して」「Claude Code で直したスキルをデスクトップにも入れて」「dotfiles のスキルをアプリ側に反映したい」「デスクトップ版のスキルを最新にして」のように、dotfiles側のスキルの変更をデスクトップ版へ取り込みたいと言ったときは必ずこのスキルを使うこと。逆向き(デスクトップ版で作ったスキルをdotfilesへ書き出す)は skill-export の役目なので、そちらを使う。
+description: dotfiles側(WSLのClaude Codeなど)で更新したスキルを、デスクトップ版Claudeに登録されているスキルへ反映するスキル。WSLのコマンド skill-push がWindowsの受け渡しフォルダ(%USERPROFILE%\skill-sync)に置いたスキルを読み込み、登録済みの版との差分を見せたうえで .skill ファイルにまとめて送り、「Save skill」ボタンで反映できるようにする。ユーザーが「/skill-sync」と入力したとき、または「skill-push したので反映して」「Claude Code で直したスキルをデスクトップにも入れて」「dotfiles のスキルをアプリ側に反映したい」「デスクトップ版のスキルを最新にして」のように、dotfiles側のスキルの変更をデスクトップ版へ取り込みたいと言ったときは必ずこのスキルを使うこと。逆向き(デスクトップ版で作ったスキルをdotfilesへ書き出す)は skill-export の役目なので、そちらを使う。
 ---
 
 # skill-sync
@@ -17,7 +17,7 @@ WSL:   skill-push <名前> ...   → %USERPROFILE%\skill-sync\<名前>\ にコ�
 
 - デスクトップアプリからは WSL 側(`\\wsl.localhost\...`)も `%USERPROFILE%\.claude` も読めない
   (前者はネットワークパス扱いでブリッジが扱えず、後者は Claude 自身のデータフォルダとして保護されている)。
-  そこで、WSL 側の fish 関数 `skill-push` が普通の Windows フォルダへコピーしておく。
+  そこで、WSL 側のコマンド `skill-push` が普通の Windows フォルダへコピーしておく。
 - スキルの登録は、`.skill` ファイルを会話に送ったときに出るカードの「Save skill」ボタンで行う。
   scripts/ なども含めてフォルダごと置き換えられるのはこの方法なので、SKILL.md だけを扱う提案カードは使わない。
 - `skill-push` は毎回、受け渡しフォルダを空にしてからコピーする。だから受け渡しフォルダにあるスキルは

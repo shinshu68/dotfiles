@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# クリップボードの中身を1行にまとめて、リポジトリのルートの input.txt に書く
+set -eo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+
+read_clipboard() {
+  if [[ $(uname) == Darwin ]]; then
+    pbpaste
+  else
+    powershell.exe -command 'Get-Clipboard'
+  fi
+}
+
+text="$(read_clipboard | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | paste -sd ' ' -)"
+printf '%s\n' "$text" > "$root/input.txt"

@@ -1,6 +1,6 @@
 ---
 name: skill-export
-description: デスクトップ版Claudeのセッションで今作成・更新したスキルを、SKILL.md や scripts/ などフォルダ構成ごとPC(Windows)の受け渡しフォルダへ書き出すスキル。書き出したスキルはWSL側のfish関数 skill-import でdotfilesに取り込む。ユーザーが「/skill-export」と入力したとき、または skill-creator でスキルを作り終えた・直したあとに「これをdotfilesに保存して」「ローカルに書き出して」「エクスポートして」「スキルのファイルを手元に落として」のように、そのスキルをローカルのファイルとして取り出したいと言ったときは必ずこのスキルを使うこと。スキルを新規作成・改善する作業そのものは skill-creator の役目なので、そちらを優先する。
+description: デスクトップ版Claudeのセッションで今作成・更新したスキルを、SKILL.md や scripts/ などフォルダ構成ごとPC(Windows)の受け渡しフォルダへ書き出すスキル。書き出したスキルはWSL側のコマンド skill-import でdotfilesに取り込む。ユーザーが「/skill-export」と入力したとき、または skill-creator でスキルを作り終えた・直したあとに「これをdotfilesに保存して」「ローカルに書き出して」「エクスポートして」「スキルのファイルを手元に落として」のように、そのスキルをローカルのファイルとして取り出したいと言ったときは必ずこのスキルを使うこと。スキルを新規作成・改善する作業そのものは skill-creator の役目なので、そちらを優先する。
 ---
 
 # skill-export
@@ -23,7 +23,7 @@ EXPORT_DIR = %USERPROFILE%\skill-export     # Windows側の受け渡しフォル
   - `%USERPROFILE%\.claude` はClaude自身のデータフォルダとして保護されていて、接続できない
   - WSL側(`\\wsl.localhost\...`)はネットワークパス扱いで、ブリッジが扱えない
 - そこで、普通のWindowsフォルダ `EXPORT_DIR` にいったん書き出し、WSL側でユーザーが
-  fish関数 `skill-import` を実行してdotfilesへ取り込む。実行権限の付け直し、既存ファイルとの差分表示、
+  コマンド `skill-import` を実行してdotfilesへ取り込む。実行権限の付け直し、既存ファイルとの差分表示、
   取り込み後の受け渡しフォルダの掃除は `skill-import` が行うので、このスキルではやらない。
 - ユーザーが会話中に別のパスを指示したら、そちらを優先する。
 

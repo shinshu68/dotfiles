@@ -7,11 +7,14 @@ on:
       - install
       - agents/**
       - ansible/**
+      - bin/**
       - codex/**
       - config/bash/**
       - config/fish/**
       - config/git/**
       - config/mise/**
+      - config/starship.toml
+      - config/zsh/**
       - mac/**
       - vscode/**
   workflow_dispatch:
@@ -51,7 +54,7 @@ jobs:
 
       - name: Check links
         run: |
-          for path in .config/fish/config.fish .config/mise .config/git/config .claude/CLAUDE.md .codex/AGENTS.md \
+          for path in .config/fish/config.fish .config/starship.toml .zshrc .config/mise .config/git/config .claude/CLAUDE.md .codex/AGENTS.md \
             'Library/Application Support/Code/User/settings.json'; do
             test -L "$HOME/$path"
             test -e "$HOME/$path"
@@ -68,6 +71,21 @@ jobs:
           ' 2> /tmp/fish-stderr
           cat /tmp/fish-stderr
           test ! -s /tmp/fish-stderr
+
+      - name: Check zsh
+        run: |
+          /bin/zsh -ic '
+            for c in ansible-tag brew direnv mise node nvim python starship; do
+              whence $c >/dev/null || { echo "$c: not found"; exit 1; }
+            done
+            for w in autosuggest-accept bracketed-paste; do
+              [[ -n ${widgets[$w]} ]] || { echo "$w: no widget"; exit 1; }
+            done
+            [[ -n $ZSH_HIGHLIGHT_VERSION ]] || { echo "no highlighting"; exit 1; }
+            [[ $EDITOR == nvim && $PROMPT == *starship* ]] || exit 1
+          ' 2> /tmp/zsh-stderr
+          cat /tmp/zsh-stderr
+          test ! -s /tmp/zsh-stderr
 
       - name: Check VS Code extensions
         run: /opt/homebrew/bin/code --list-extensions | grep -ix local.cspell-dict-syntax

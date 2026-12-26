@@ -27,6 +27,8 @@
       tags: ['fish']
     - role: bash
       tags: ['bash']
+    - role: zsh
+      tags: ['zsh']
     - role: mise
       tags: ['mise']
     - role: pip

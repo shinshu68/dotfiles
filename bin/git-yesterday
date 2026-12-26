@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# 最新のコミットの日時を、指定した日数だけ前の今の時刻に変える
+# 使い方: git-yesterday [日数]   (省略時は1)
+set -eo pipefail
+
+days="${1:-1}"
+if (( $# > 1 )) || [[ ! $days =~ ^[0-9]+$ ]]; then
+  echo "使い方: git-yesterday [日数]" >&2
+  exit 1
+fi
+
+git rev-parse --show-toplevel >/dev/null
+
+if ! git diff --quiet HEAD; then
+  echo "エラー: コミットしていない変更があります" >&2
+  exit 1
+fi
+
+# date の日付計算の書き方は GNU 版と BSD 版で違うので、UNIX 時間で計算する
+target=$(( $(date +%s) - 10#$days * 86400 ))
+if [[ $(uname) == Darwin ]]; then
+  label="$(date -r "$target")"
+else
+  label="$(date -d "@$target")"
+fi
+
+if parent="$(git show -s --format=%at HEAD~1 2>/dev/null)" && (( target < parent )); then
+  echo "エラー: 1つ前のコミットより古い日時になります ($label)" >&2
+  exit 1
+fi
+
+read -r -p "コミットの日時を「$label」に変えますか? [y/n] " answer
+[[ $answer == y ]] || exit 0
+
+date="@$target $(date +%z)"
+GIT_COMMITTER_DATE="$date" git commit --amend --no-edit --date="$date"

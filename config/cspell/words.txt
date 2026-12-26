@@ -202,6 +202,7 @@ mktemp
 neofetch
 nvim
 pyenv
+tput
 vcxsrv
 xclip
 xsel
@@ -215,10 +216,12 @@ toplevel
 # シェルスクリプト・awk・Python のスクリプトで使う構文・関数名・引数名・変数名・ディレクトリ名・コマンドのオプション・スクリプトのファイル名の一部
 cand
 elif
+esac
 fullwidth
 gsub
 lineterm
 lname
+pipefail
 pycache
 systemtap
 tapset
@@ -271,7 +274,7 @@ windir
 winget
 WSLENV
 wslpath
-# jq のオプション名・関数名・変数名 (bin/gh-grass.sh)
+# jq のオプション名・関数名・変数名 (bin/contributions)
 argjson
 maxw
 tonumber
@@ -292,13 +295,26 @@ xhigh
 # Python・Node のバージョン管理ツールが読むファイル名・Python のプロジェクト設定ファイル名 (config/mise/config.toml・CLAUDE.md の PR 前のレビューの条件)
 nvmrc
 pyproject
-# その他 (例示用の名前とその由来の語、チートシート、このリポジトリの作者名)
+# zsh の設定で使う変数名・オプション名の一部・補完用のコマンド名・ファイル名 (config/zsh)
+compdef
+dups
+fpath
+LBUFFER
+SAVEHIST
+SUBSHELL
+WORDCHARS
+zcompdump
+# Starship の設定で使うモジュールの項目名・変数名 (config/starship.toml)
+typechanged
+virtualenv
+# その他 (例示用の名前とその由来の語、チートシート、このリポジトリの作者名、プロジェクト名の一部)
 cheatsheet
 fluvio
 fluvius
 hoge
 imeindicator
 shinshu
+zukan
 
 # ===== bookshelf =====
 # Nuxt・Vue まわりのフレームワーク名・ライブラリ名・CLI 名
@@ -591,3 +607,17 @@ evenodd
 uvicorn
 # LLM のモデル名
 Qwen
+
+# ===== name-zukan =====
+# フォント名の一部 (見本と画像の font-family)
+Hiragino
+Kaku
+# SVG の属性名の一部
+linecap
+# 見本の CSS クラス名 (samples/)
+bnav
+caro
+scrimhot
+sidegray
+# 設計パターンの略語
+MVVM

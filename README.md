@@ -112,7 +112,8 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 | apt | 基本的なパッケージのインストール (Ubuntu のときだけ) |
 | fish | fish と fisher のインストール、fish の設定ファイルのリンク、fisher プラグインのインストール (プラグインの一覧は `config/fish/fish_plugins`) |
 | bash | bash の設定ファイルのリンク、`~/.bashrc` への読み込み処理の追記 (プロンプトは `config/bash/prompt.bash`) |
-| mise | mise の設定ファイルのリンク、Python・Node.js・Go・uv・npm パッケージのインストール (一覧は `config/mise/config.toml`) |
+| zsh | zsh と Starship の設定ファイルのリンク (zsh とプラグインは apt・homebrew ロールで、Starship は mise ロールで入れる) |
+| mise | mise の設定ファイルのリンク、Python・Node.js・Go・uv・Starship・npm パッケージのインストール (一覧は `config/mise/config.toml`) |
 | pip | pip パッケージのインストール (mise の Python に入れる) |
 | claude | Claude Code のインストール、`~/.claude` への設定ファイルのリンク、Codex 用の `~/.codex/AGENTS.md` の生成とリンク (WSL のときは Windows 側にもリンク) |
 | vscode | VS Code への settings.json のリンクと拡張機能のインストール。WSL では Windows 側の VS Code に、スペルチェック辞書と一緒にリンクする。macOS ではその Mac の VS Code に入れる (VS Code が入っていなければ、拡張機能のインストールは飛ばす) |
@@ -125,30 +126,24 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 ロール名をタグとして指定します。
 
 ```shell
-~/dotfiles/ansible/run.sh --tags fish
+~/dotfiles/ansible/run.sh --tags zsh
 ```
 
-fish を使っている場合は、`ansible-tag` 関数でも実行できます。
+`bin/` の `ansible-tag` コマンドでも実行できます。
 
 ```shell
-ansible-tag fish
+ansible-tag zsh
 ```
 
 ## 手動でやること
-### ログインシェルを fish にする
-```shell
-chsh -s /usr/bin/fish
-```
-
-macOS では、Homebrew の fish を `/etc/shells` に足してから変えます。
+### ログインシェルを zsh にする
+macOS は最初から zsh なので、Ubuntu だけで実行します。
 
 ```shell
-echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+chsh -s /usr/bin/zsh
 ```
 
-```shell
-chsh -s /opt/homebrew/bin/fish
-```
+Claude Code が実行するコマンドは、ログインシェルに関係なく bash で動きます (`claude/settings.json` の `CLAUDE_CODE_SHELL` で指定しています)。
 
 ### SSH の設定
 WSL と Windows のそれぞれで鍵を作ります。WSL では Ubuntu で実行します。
@@ -163,7 +158,7 @@ Windows では PowerShell で実行します (Windows に標準で入ってい�
 ssh-keygen -t ed25519
 ```
 
-macOS では、fish は ssh-agent を起動せず、OS が起動した ssh-agent を使います。鍵を作ったあと、`~/.ssh/config` に次を書くと、初めて鍵を使うときに聞かれたパスフレーズがキーチェーンに保存され、以後は聞かれません。
+macOS では、zsh は ssh-agent を起動せず、OS が起動した ssh-agent を使います。鍵を作ったあと、`~/.ssh/config` に次を書くと、初めて鍵を使うときに聞かれたパスフレーズがキーチェーンに保存され、以後は聞かれません。
 
 ```text
 Host *
@@ -185,7 +180,7 @@ git config --global user.email "メールアドレス"
 会社の PC では、会社用の名前とメールアドレスを設定します。
 
 ### GitHub CLI にログインする
-Claude Code の pr スキルと `contributions` 関数が gh を使います。
+Claude Code の pr スキルと `contributions` コマンドが gh を使います。
 
 ```shell
 gh auth login
@@ -269,10 +264,10 @@ docker compose run --rm ansible
 docker compose run --rm vanilla
 ```
 
-install や ansible などの変更を push すると、GitHub Actions (`.github/workflows/ubuntu.yml`) でも `vanilla` のコンテナで install スクリプトを2回実行し、リンクと fish を確かめます。Windows 側にリンクする処理は、WSL の中でしか動かないので確かめられません。
+install や ansible などの変更を push すると、GitHub Actions (`.github/workflows/ubuntu.yml`) でも `vanilla` のコンテナで install スクリプトを2回実行し、リンク・fish・zsh を確かめます。Windows 側にリンクする処理は、WSL の中でしか動かないので確かめられません。
 
 ## macOS 向けの変更を確認する
-macOS は Docker で動かせないので、GitHub Actions (`.github/workflows/macos.yml`) で確認します。install や ansible などの変更を push すると、macOS のランナーで install スクリプトを2回実行し、リンク・fish・VS Code の拡張機能を確かめます。
+macOS は Docker で動かせないので、GitHub Actions (`.github/workflows/macos.yml`) で確認します。install や ansible などの変更を push すると、macOS のランナーで install スクリプトを2回実行し、リンク・fish・zsh・VS Code の拡張機能を確かめます。
 
 ランナーには Homebrew が最初から入っているので、Homebrew のインストールだけは確かめられません。
 

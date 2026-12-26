@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# gh-grass: GitHub の contributions グラフ (草) をターミナルに表示する
-# 使い方: bash gh-grass.sh [ユーザー名]   (省略時はログイン中のユーザー)
+# contributions: GitHub の contributions グラフ (草) をターミナルに表示する
+# 使い方: contributions [ユーザー名]   (省略時はログイン中のユーザー)
 # 必要なもの: gh (gh auth login 済み), jq, TrueColor 対応ターミナル
 set -euo pipefail
 

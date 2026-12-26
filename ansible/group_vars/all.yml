@@ -27,6 +27,9 @@ apt:
     - python3-apt
     - tree
     - unzip
+    - zsh
+    - zsh-autosuggestions
+    - zsh-syntax-highlighting
 
 # macOS で入れるパッケージは Brewfile に書く (dotfiles からの相対パス)
 homebrew:
@@ -61,6 +64,11 @@ bash:
   source:
     - .config/bash/prompt.bash
     - .config/bash/mise.bash
+
+zsh:
+  link:
+    config/zsh/.zshrc:    .zshrc
+    config/starship.toml: .config/starship.toml
 
 vscode:
   settings: vscode/settings.json
