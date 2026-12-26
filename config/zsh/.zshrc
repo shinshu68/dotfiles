@@ -6,6 +6,11 @@ zsh_config_dir=${${(%):-%x}:A:h}
 # 入れ子のシェルで PATH に同じ項目が増えないようにする
 typeset -U path fpath
 
+# $+commands は PATH の全フォルダを読むので、WSL では Windows 側のフォルダの分だけ起動が遅くなる
+has-command() {
+  whence -p $1 >/dev/null
+}
+
 # ==================================================
 # PATH・環境変数
 # ==================================================
@@ -17,7 +22,7 @@ fi
 # Windows 側の pyenv-win が PATH に入っていると Windows の python が動いてしまうので外す
 path=(${path:#*pyenv-win*})
 
-if (( $+commands[mise] )); then
+if has-command mise; then
   eval "$(mise activate zsh)"
 fi
 
@@ -29,13 +34,13 @@ export USER_ID=$(id -u)
 export GROUP_ID=$(id -g)
 export COLORTERM=${COLORTERM:-truecolor}
 
-if (( $+commands[nvim] )); then
+if has-command nvim; then
   export EDITOR=nvim
-elif (( $+commands[vim] )); then
+elif has-command vim; then
   export EDITOR=vim
 fi
 
-if (( $+commands[direnv] )); then
+if has-command direnv; then
   eval "$(direnv hook zsh)"
 fi
 
@@ -55,7 +60,7 @@ setopt hist_reduce_blanks
 # 補完
 # ==================================================
 # dircolors は GNU coreutils のコマンドで、macOS の BSD 版 ls は LS_COLORS を読まない
-if (( $+commands[dircolors] )); then
+if has-command dircolors; then
   eval "$(dircolors -b $HOME/dotfiles/config/dircolors)"
 fi
 
@@ -158,28 +163,28 @@ reporoot() {
 ssh_keys=($HOME/.ssh/id_ed25519(N) $HOME/.ssh/id_rsa(N))
 
 # macOS は OS が起動した ssh-agent を使い、パスフレーズはキーチェーンに覚えさせる (README の macOS の手順)
-if [[ $OSTYPE != darwin* && -z $SSH_AGENT_PID ]] && (( $#ssh_keys && $+commands[ssh-agent] )); then
-  # ソケットの場所を固定し、あとから開いたシェルでも同じ ssh-agent を使う
-  export SSH_AUTH_SOCK=$HOME/.ssh/agent.sock
+if [[ $OSTYPE != darwin* ]] && (( $#ssh_keys )) && has-command ssh-agent; then
+  # 引き継いだ環境変数が、もう動いていない ssh-agent を指していることがあるので、つながるかどうかで判断する
+  # ssh-add -l の終了ステータスは、2 が ssh-agent につながらない、1 が登録された鍵がないことを表す
   ssh-add -l &>/dev/null
-  # 2 は ssh-agent につながらない、1 は登録された鍵がないことを表す
-  case $? in
-    2)
+  if [[ $? == 2 || -z $SSH_AGENT_PID ]]; then
+    # ソケットの場所を固定し、あとから開いたシェルでも同じ ssh-agent を使う
+    export SSH_AUTH_SOCK=$HOME/.ssh/agent.sock
+    unset SSH_AGENT_PID
+    ssh-add -l &>/dev/null
+    if [[ $? == 2 ]]; then
       rm -f $SSH_AUTH_SOCK
       eval "$(ssh-agent -s -a $SSH_AUTH_SOCK)" >/dev/null
-      ssh-add $ssh_keys &>/dev/null
-      ;;
-    1)
-      ssh-add $ssh_keys &>/dev/null
-      ;;
-  esac
+    fi
+  fi
+  ssh-add -l &>/dev/null || ssh-add $ssh_keys &>/dev/null
 fi
 unset ssh_keys
 
 # ==================================================
 # プロンプト・プラグイン
 # ==================================================
-if (( $+commands[starship] )); then
+if has-command starship; then
   eval "$(starship init zsh)"
   # SSH 接続中は改行してから入力させる
   if [[ -n $SSH_CLIENT ]]; then
@@ -202,3 +207,4 @@ for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
   done
 done
 unset plugin plugin_dir zsh_config_dir
+unset -f has-command
