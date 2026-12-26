@@ -591,3 +591,17 @@ evenodd
 uvicorn
 # LLM のモデル名
 Qwen
+
+# ===== name-zukan =====
+# フォント名の一部 (見本と画像の font-family)
+Hiragino
+Kaku
+# SVG の属性名の一部
+linecap
+# 見本の CSS クラス名 (samples/)
+bnav
+caro
+scrimhot
+sidegray
+# 設計パターンの略語
+MVVM
