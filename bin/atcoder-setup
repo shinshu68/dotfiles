@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# リポジトリのルートの template.cpp を、カレントディレクトリに複数コピーする
+# 使い方: atcoder-setup [名前 ...]   (省略時は a b c d)
+set -eo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+template="$root/template.cpp"
+if [[ ! -f $template ]]; then
+  echo "template.cpp が見つかりません: $template" >&2
+  exit 1
+fi
+
+(( $# > 0 )) || set -- a b c d
+
+for name in "$@"; do
+  if [[ -e $name.cpp ]]; then
+    echo "スキップ: $name.cpp は既に存在します" >&2
+  else
+    cp "$template" "$name.cpp"
+  fi
+done

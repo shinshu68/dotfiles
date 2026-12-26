@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ゾンビプロセスを表示する
+ps aux | grep defunct | grep -v grep

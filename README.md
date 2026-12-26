@@ -128,7 +128,7 @@ Codex はファイルの取り込みができないので、`codex/generate-agen
 ~/dotfiles/ansible/run.sh --tags fish
 ```
 
-fish を使っている場合は、`ansible-tag` 関数でも実行できます。
+`bin/` の `ansible-tag` コマンドでも実行できます。
 
 ```shell
 ansible-tag fish
@@ -185,7 +185,7 @@ git config --global user.email "メールアドレス"
 会社の PC では、会社用の名前とメールアドレスを設定します。
 
 ### GitHub CLI にログインする
-Claude Code の pr スキルと `contributions` 関数が gh を使います。
+Claude Code の pr スキルと `contributions` コマンドが gh を使います。
 
 ```shell
 gh auth login
