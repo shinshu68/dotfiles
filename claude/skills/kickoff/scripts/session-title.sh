@@ -10,11 +10,18 @@ input=$(cat)
 prompt=$(jq -r '.prompt // "" | sub("^(\\s*<(ide_[a-z_]+)>[\\s\\S]*?</\\2>)*\\s*"; "")' <<<"$input")
 [[ $prompt == /kickoff* ]] || exit 0
 
+transcript_path=$(jq -r '.transcript_path // ""' <<<"$input")
+
+# /clear で前のセッションから引き継がれたタイトルかどうか
+# フックの入力では /rename で付けたものと区別できないため、Claude Code の内部ファイル (仕様は非公開) を見る
+is_carried_title() {
+  jq -e '.by == "carried"' "${transcript_path%.jsonl}/custom-title.json" >/dev/null 2>&1
+}
+
 # /rename などで付けたタイトルは上書きしない
-[[ -z $(jq -r '.session_title // ""' <<<"$input") ]] || exit 0
+[[ -z $(jq -r '.session_title // ""' <<<"$input") ]] || is_carried_title || exit 0
 
 # 自動メモリは transcript と同じプロジェクトのディレクトリの下にある
-transcript_path=$(jq -r '.transcript_path // ""' <<<"$input")
 cwd=$(jq -r '.cwd // ""' <<<"$input")
 repo_root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$cwd")
 
