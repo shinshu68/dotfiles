@@ -28,6 +28,19 @@ description: プロジェクトのバックログ(タスク・対応事項)をMa
 - 複数のタスクをまとめて移すときも、シェルのコマンドで一括処理せず、Edit を繰り返す。
 - 編集がエラーになったら、続けて編集せず、まずファイルが残っているかを確かめる。消えていたり中身が欠けていたりしたら、すぐユーザーに伝える。
 
+## 履歴から戻す
+
+`~/.claude/backlog-data/` は WSL 側の git リポジトリで、Claude の応答が終わるたびに Stop フック (`~/.claude/hooks/backlog-autocommit.sh`) が変更を自動でコミットする。スキルの操作の中でコミットする必要はない。バックログが消えたり壊れたりしたときや、ユーザーが前の状態に戻したいと言ったときは、次の手順で戻す。
+
+git のコマンドは WSL の中で実行する。Windows 側では、`MSYS_NO_PATHCONV=1 wsl.exe -e bash -c '<コマンド>'` の形で実行する (Windows の git は所有者の不一致で失敗するため)。
+
+1. `bash ~/.claude/hooks/backlog-autocommit.sh` を実行し、今の状態もコミットしておく (戻したあとで取り消せるようにするため)。
+2. `git -C ~/.claude/backlog-data log --oneline --stat -- <プロジェクト名>.md` で、戻す先のコミットを探す。
+3. `git -C ~/.claude/backlog-data diff HEAD <コミット> -- <プロジェクト名>.md` で、戻すと変わる内容をユーザーに見せ、了承を得る。
+4. `git -C ~/.claude/backlog-data restore --source=<コミット> -- <プロジェクト名>.md` で戻し、ファイルを読み直して確かめる。
+
+履歴に残るのは応答が終わった時点の状態だけで、1回の応答の途中の状態は残らない。履歴を消す操作 (`reset --hard`、`.git` の削除など) はしない。
+
 ## ファイルフォーマット
 
 ```markdown

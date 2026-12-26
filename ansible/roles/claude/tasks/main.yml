@@ -42,6 +42,12 @@
   with_items: '{{ claude.windows_share }}'
   when: wsl_distro_name != ""
 
+# 変更のコミットは Stop フック (claude/hooks/backlog-autocommit.sh) が行う
+- name: initialize backlog repository
+  command: git init --quiet --initial-branch=main {{ (home_path ~ "/.claude/backlog-data") | quote }}
+  args:
+    creates: '{{ home_path }}/.claude/backlog-data/.git'
+
 # Windows 側の VS Code (Claude Code 拡張) からも同じ設定を使えるよう、WSL のときは Windows 側にもリンクする
 # バックログのように dotfiles では管理しないデータ (claude.windows_share) は、WSL 側のホームにある実体へリンクする
 # Windows から WSL 内のファイルは \\wsl.localhost\<distro>\... のパスでリンクする

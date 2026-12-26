@@ -264,6 +264,7 @@ LOCALAPPDATA
 mklink
 msiexec
 MSIX
+MSYS
 nologo
 norestart
 PATHCONV
