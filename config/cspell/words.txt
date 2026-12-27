@@ -538,8 +538,9 @@ Skeb
 Dfile
 fqcn
 sharedpref
-# テストの期待値に含まれる URL エンコードした文字列のかけら (AddressBarInputTest.kt・ExternalLinkTest.kt)
+# テストの期待値に含まれる URL エンコードした文字列のかけら (AddressBarInputTest.kt・ExternalLinkTest.kt・LinkMenuTest.kt の画像)
 Aalert
+Csvg
 Fexample
 Fscan
 Fsdcard
@@ -547,6 +548,12 @@ Fsdcard
 materialsymbolsoutlined
 # HTML・JavaScript の属性名・イベント名 (UIテストの中のページ)
 onfocus
+touchcancel
+touchend
+# WAV ファイルの見出しに書く文字列のかけら (KeptTabTest.kt)
+Efmt
+# 英単語の活用形 (FormResubmissionTest.kt の関数名)
+Resends
 # その他 (改造版アプリの名前 ReVanced の一部、例示用のドメイン名、証明書エラーの確認用サイトの名前)
 badssl
 notexample
