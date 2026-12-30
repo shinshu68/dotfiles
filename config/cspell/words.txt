@@ -508,6 +508,7 @@ Segoe
 
 # ===== fern-rove =====
 # Android・Flutter の開発で使うライブラリ名・ツール名・コマンド名・API 名・パッケージ名 (プラグイン ID に含まれる作者名を含む)
+accessibilityservice
 Animatable
 BROWSABLE
 drawscope
@@ -518,8 +519,12 @@ hapticfeedback
 inappwebview
 Jetpack
 jlleitschuh
+jsoup
 ktlint
+lerp
+READWRITE
 sdcard
+Unclipped
 viewinterop
 WEBP
 # 受け入れ条件の ID の接頭辞 (docs/plan.md・docs/roadmap.md)
@@ -554,6 +559,22 @@ touchend
 Efmt
 # 英単語の活用形 (FormResubmissionTest.kt の関数名)
 Resends
+# このアプリのフォルダ名・パッケージ名
+addressbar
+# Unicode の文字を番号で書いた文字列のかけら (PageLinkTest.kt)
+ufeff
+# ログイン・年齢確認の画面を URL から見分ける語 (PageTitle.kt)
+ageauth
+agecheck
+ageconfirm
+agegate
+ageverification
+ageverify
+wplogin
+# HTML の rel 属性の値・引数名と HTTP ヘッダー名 (PageInfo.kt・SiteIconTest.kt)
+precomposed
+Referer
+rels
 # その他 (改造版アプリの名前 ReVanced の一部、例示用のドメイン名、証明書エラーの確認用サイトの名前)
 badssl
 notexample
