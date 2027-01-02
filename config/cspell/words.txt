@@ -511,17 +511,22 @@ Segoe
 accessibilityservice
 Animatable
 BROWSABLE
+CONTEXTJ
+CONTEXTO
 drawscope
 foojay
 Geolocation
 getprop
 hapticfeedback
+IDNA
 inappwebview
 Jetpack
 jlleitschuh
 jsoup
 ktlint
 lerp
+logcat
+NONTRANSITIONAL
 READWRITE
 sdcard
 Unclipped
@@ -551,17 +556,28 @@ Fscan
 Fsdcard
 # アイコン集 Material Symbols の配布元のフォルダ名 (CLAUDE.md)
 materialsymbolsoutlined
-# HTML・JavaScript の属性名・イベント名 (UIテストの中のページ)
+# HTML・JavaScript の属性名・イベント名・要素名・API の引数 (UIテストの中のページ、glyph_replacer.js)
+beforeend
+compositionend
+contenteditable
+noembed
 onfocus
+oninput
+onsubmit
+pointerdown
+referrerpolicy
 touchcancel
 touchend
 # WAV ファイルの見出しに書く文字列のかけら (KeptTabTest.kt)
 Efmt
-# 英単語の活用形 (FormResubmissionTest.kt の関数名)
+# 英単語の活用形 (FormResubmissionTest.kt の関数名、glyph_replacer.js の変数名)
+editables
 Resends
 # このアプリのフォルダ名・パッケージ名
 addressbar
-# Unicode の文字を番号で書いた文字列のかけら (PageLinkTest.kt)
+# Unicode の文字を番号で書いた文字列のかけら (PageLinkTest.kt・GlyphRule.kt)
+DFFB
+DFFF
 ufeff
 # ログイン・年齢確認の画面を URL から見分ける語 (PageTitle.kt)
 ageauth
@@ -575,10 +591,24 @@ wplogin
 precomposed
 Referer
 rels
+# フォントの切り出しに使うツール名・引数名・フォントの中の表の名前 (docs/design/symbols.md・BundledFont.kt)
+cmap
+fonttools
+instancer
+pyftsubset
+unicodes
+wght
+# テストの期待値に含まれる、xn-- で始まるドメインの表記のかけら (DomainInputTest.kt)
+strae
+zckzah
+# Unicode の文字の呼び名 (GlyphRule.kt)
+KEYCAP
 # その他 (改造版アプリの名前 ReVanced の一部、例示用のドメイン名、証明書エラーの確認用サイトの名前)
 badssl
 notexample
+notnovel
 Vanced
+ｅｘａｍｐｌｅ
 
 # ===== komacomi =====
 # PDF・画像の圧縮で使うツール名・ライブラリ名・オプション名・圧縮方式名 (CLAUDE.md・docs/plan.md)
